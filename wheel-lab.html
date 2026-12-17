@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#17191b"><title>EnemyHub — дизайн-прототип</title>
+  
+  
+  
+  <link rel="stylesheet" href="./css/design-system.css?v=brand1">
+  <link rel="stylesheet" href="./css/components.css?v=9b5243f5">
+  <link rel="stylesheet" href="./css/animations.css?v=06">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;family=Orbitron:wght@500;700&amp;display=swap" rel="stylesheet">
+  <link rel="icon" type="image/svg+xml" href="./assets/logo/enemyhub-mark.svg?v=brand1">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <button class="icon-button menu-trigger" aria-label="Открыть меню" id="menuButton"><span class="hamburger"><i></i><i></i></span></button>
+      <a class="brand" href="#" aria-label="EnemyHub, главная"><img src="./assets/logo/enemyhub-mark.svg?v=brand1" alt=""><span class="brand-copy"><b>ENEMYHUB</b><small>NEVEREST <i>×3</i></small></span></a>
+      <button class="avatar" aria-label="Личный кабинет">DF</button>
+    </header>
+    <div class="contextbar">
+      <button class="back-button" id="backButton" aria-label="Назад" disabled>‹</button>
+      <nav class="magnetic-nav" aria-label="Фильтр сборов" id="magneticNav">
+        <button class="magnetic-item" data-tab="Все">Все</button><button class="magnetic-item is-active" data-tab="Мои">Мои</button><button class="magnetic-item" data-tab="История">История</button>
+        <span class="wheel-surface" aria-hidden="true"></span>
+      </nav>
+      <button class="icon-button notification-button" aria-label="Уведомления"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg><span class="notification-dot"></span></button>
+    </div>
+    <main class="content" id="content">
+      <div class="date-heading"><span>СЕГОДНЯ</span><time>17 декабря</time></div>
+      <article class="event-card featured">
+        <div class="card-art art-raid"><span class="art-rune">✦</span><span class="art-label">ICECROWN CITADEL</span></div>
+        <div class="event-meta"><span class="tag tag-raid">РЕЙД</span><span>25 игроков</span><span class="difficulty">Эпохальный</span></div>
+        <h2>Цитадель Ледяной Короны</h2>
+        <div class="event-details"><span class="detail-icon">◷</span><b>20:00 — 23:30</b><span class="detail-separator"></span><span>Организатор: <b>DeathFocus</b></span></div>
+        <div class="composition"><div class="role-count"><span class="role-symbol tank">▰</span><b>2/2</b><small>танки</small></div><div class="role-count"><span class="role-symbol heal">✚</span><b>5/5</b><small>хилы</small></div><div class="role-count"><span class="role-symbol dps">⚔</span><b>13/18</b><small>ДД</small></div><span class="reserve">Резерв 2</span></div>
+        <div class="card-footer"><span class="signup-state"><span class="state-check">✓</span> Ты записан <b>· DeathFocus · ДЦ</b></span><button class="text-action" data-open="raid">Подробнее <span>›</span></button></div>
+      </article>
+      <article class="event-card">
+        <div class="card-art art-dungeon"><span class="art-rune">◇</span><span class="art-label">THE FORGE OF SOULS</span></div>
+        <div class="event-meta"><span class="tag tag-dungeon">ПОДЗЕМЕЛЬЕ</span><span>5 игроков</span><span class="difficulty">Героический</span></div>
+        <h2>Кузня Душ</h2>
+        <div class="event-details"><span class="detail-icon">◷</span><b>21:30 — 22:30</b><span class="detail-separator"></span><span>Организатор: <b>Arthas</b></span></div>
+        <div class="composition"><div class="role-count"><span class="role-symbol tank">▰</span><b>1/1</b><small>танк</small></div><div class="role-count"><span class="role-symbol heal">✚</span><b>1/1</b><small>хил</small></div><div class="role-count"><span class="role-symbol dps">⚔</span><b>2/3</b><small>ДД</small></div></div>
+        <div class="card-footer"><span class="signup-state muted">Есть свободные места</span><button class="text-action" data-open="signup">Записаться <span>›</span></button></div>
+      </article>
+      <div class="date-heading next-day"><span>ЗАВТРА</span><time>18 декабря</time></div>
+      <article class="event-card compact-card">
+        <div class="card-art art-pvp"><span class="art-rune">⚔</span><span class="art-label">BATTLEGROUND</span></div>
+        <div class="event-meta"><span class="tag tag-pvp">PVP</span><span>10 игроков</span></div><h2>Арена и поля боя</h2>
+        <div class="event-details"><span class="detail-icon">◷</span><b>19:00 — 21:00</b><span class="detail-separator"></span><span>Организатор: <b>Ragnar</b></span></div>
+        <div class="card-footer"><span class="signup-state muted">Набор открыт</span><button class="text-action" data-open="signup">Записаться <span>›</span></button></div>
+      </article>
+    </main>
+    <button class="create-button" aria-label="Создать сбор"><span>＋</span></button>
+    <nav class="bottom-nav" aria-label="Основная навигация">
+      <button class="bottom-item" type="button" data-section="Новости" aria-label="Новости">
+        <svg class="bottom-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4.75h14v14.5H5zM8 8h8M8 12h8M8 16h5"/></svg><small>Новости</small>
+      </button>
+      <button class="bottom-item is-active" type="button" data-section="Сбор" aria-label="Сбор" aria-current="page">
+        <svg class="bottom-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 4 14 16M19 4 5 20M8 7l2-2M14 19l2-2M16 7l-2-2M8 17l2 2"/></svg><small>Сбор</small>
+      </button>
+      <button class="bottom-item" type="button" data-section="Чаты" aria-label="Чаты">
+        <svg class="bottom-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 5.5h15v11h-9l-5.5 3v-14zM8 9.5h8M8 13h5"/></svg><small>Чаты</small>
+      </button>
+      <span class="bottom-light" aria-hidden="true"></span>
+    </nav>
+    <div class="scrim" id="scrim"></div><aside class="side-drawer" id="drawer"><div class="drawer-brand">ENEMYHUB <small>NEVEREST ×3</small></div><button>Каталог участников</button><button>Обратная связь</button><button>Администрирование</button><div class="drawer-version">Стенд колеса · W1<br>Непрерывная лента<br>Демоданные</div></aside>
+    <section class="detail-sheet" id="detailSheet" aria-hidden="true"><div class="sheet-handle"></div><button class="sheet-close" id="closeSheet">×</button><div class="sheet-kicker">РЕЙД · ЭПОХАЛЬНЫЙ</div><h2 id="sheetTitle">Цитадель Ледяной Короны</h2><p>17 декабря · 20:00—23:30 МСК · Организатор DeathFocus</p><div class="sheet-placeholder">Здесь будет подробный экран сбора: состав, роли, готовность и история.</div><button class="primary-button" id="sheetAction">Открыть состав</button></section>
+  </div>
+  <script type="module">
+import "./js/interactions.js?v=06";
+const nav=document.getElementById('magneticNav'), originals=[...nav.querySelectorAll('.magnetic-item')], labels=originals.map(b=>b.textContent), n=labels.length;
+const nodes=Array.from({length:15},(_,j)=>{const b=originals[j%n].cloneNode(true);b.classList.remove('is-active');b.style.fontWeight='600';nav.append(b);return b});originals.forEach(b=>b.remove());
+let pos=1,goal=1,drag=null,frame=0,start=0,from=1,duration=0,dirty=true;
+const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+const mod=(a,b)=>((a%b)+b)%b;
+function draw(){const r=nav.clientWidth*.55;const center=Math.floor(pos);nodes.forEach((b,j)=>{const k=center-7+mod(j-(center-7),15),d=k-pos,a=d*.65,z=r*(Math.cos(a)-1);const visible=Math.abs(d)<1.9;const edge=Math.max(0,Math.min(1,(1.9-Math.abs(d))/.55));b.style.visibility=visible?'visible':'hidden';b.style.pointerEvents=visible?'auto':'none';b.style.transform='translate3d('+r*Math.sin(a)+'px,0,'+z+'px) rotateY('+a*180/Math.PI+'deg)';b.style.opacity=String(visible?Math.pow(Math.max(0,Math.cos(a)),2.6)*edge*edge*(3-2*edge):0);b.style.zIndex=String(Math.round(200+z));b.dataset.slot=k;b.textContent=labels[mod(k,n)];b.setAttribute('aria-pressed',String(Math.abs(d)<.5));b.tabIndex=Math.abs(d)<.5?0:-1;});}
+function tick(t){frame=0;if(!drag&&duration){const u=Math.min(1,(t-start)/duration);pos=from+(goal-from)*(1-Math.pow(1-u,3));if(u===1){pos=goal;duration=0}}draw();if(duration&&!drag)requestDraw()}
+function requestDraw(){if(!frame)frame=requestAnimationFrame(tick)}
+function snap(k){goal=Math.round(k);from=pos;start=performance.now();duration=reduced.matches?0:Math.min(420,220+Math.abs(goal-pos)*100);if(!duration)pos=goal;requestDraw()}
+nav.addEventListener('pointerdown',e=>{if(!e.isPrimary||e.button!==0)return;duration=0;drag={id:e.pointerId,x:e.clientX,y:e.clientY,base:pos,moved:false,slot:e.target.closest('.magnetic-item')?.dataset.slot};});
+nav.addEventListener('pointermove',e=>{if(!drag||drag.id!==e.pointerId)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;if(!drag.moved&&Math.abs(dy)>8&&Math.abs(dy)>Math.abs(dx)){drag=null;snap(pos);return}if(!drag.moved&&Math.abs(dx)>5){drag.moved=true;nav.setPointerCapture(e.pointerId)}if(drag.moved){pos=drag.base-dx/Math.max(40,nav.clientWidth*.32);requestDraw()}});
+function end(e){if(!drag||drag.id!==e.pointerId)return;const d=drag;drag=null;snap(e.type==='pointerup'&&!d.moved&&d.slot!==undefined?Number(d.slot):pos)}
+for(const event of ['pointerup','pointercancel','lostpointercapture'])nav.addEventListener(event,end);
+nav.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();snap(Math.round(duration?goal:pos)+(e.key==='ArrowRight'?1:-1))}});
+nav.addEventListener('click',e=>{if(e.detail===0&&e.target.closest('.magnetic-item'))snap(Number(e.target.closest('.magnetic-item').dataset.slot))});
+window.addEventListener('resize',requestDraw);draw();
+function fit(){document.documentElement.style.setProperty('--available-height',Math.min(innerHeight,visualViewport?.height||innerHeight)+'px')}fit();window.addEventListener('resize',fit);visualViewport?.addEventListener('resize',fit);
+</script>
+</body></html>
