@@ -1,7 +1,7 @@
 // Shared drawer controller; configuration comes from the markup.
 const scrim = document.getElementById('scrim');
 let active = null;
-function closePanel(restore = true) {
+export function closePanel(restore = true) {
   if (!active) return;
   const {panel, trigger} = active;
   active = null;

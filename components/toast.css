@@ -1,0 +1,47 @@
+/* One transient surface, two directions. */
+.toast {
+  --toast-offset: -16px;
+  --toast-accent: var(--silver);
+  position:absolute;
+  z-index:11;
+  left:12px;
+  right:12px;
+  top:calc(116px + env(safe-area-inset-top,0px));
+  display:grid;
+  grid-template-columns:24px minmax(0,1fr) auto;
+  align-items:center;
+  gap:10px;
+  min-height:56px;
+  padding:8px 8px 8px 12px;
+  border:1px solid var(--line-strong);
+  border-radius:12px;
+  background:linear-gradient(145deg,#30363a,#252a2d);
+  box-shadow:0 6px 20px #0006;
+  overflow:hidden;
+  color:var(--text);
+  opacity:0;
+  transform:translateY(var(--toast-offset));
+  transition:transform 220ms var(--motion-easing),opacity 220ms var(--motion-easing);
+  touch-action:pan-x;
+}
+.toast[data-position="bottom"] {
+  --toast-offset:16px;
+  top:auto;
+  bottom:calc(72px + env(safe-area-inset-bottom,0px));
+}
+.toast.is-visible {opacity:1;transform:translateY(var(--toast-drag,0px));}
+.toast.is-dragging {transition:none;}
+.toast.is-leaving {pointer-events:none;}
+.toast[data-kind="success"] {--toast-accent:var(--green);}
+.toast[data-kind="warning"] {--toast-accent:var(--gold);}
+.toast[data-kind="error"] {--toast-accent:var(--red);}
+.toast-icon {width:22px;height:22px;fill:none;stroke:var(--toast-accent);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;}
+.toast-copy {min-width:0;display:grid;gap:3px;overflow-wrap:anywhere;}
+.toast-copy strong {font-size:13px;font-weight:650;}
+.toast-copy small {font-size:11px;color:#aab3b8;}
+.toast-controls {display:flex;align-items:center;}
+.toast-controls button {min-width:44px;min-height:44px;padding:0 6px;border:0;background:none;color:var(--silver);font:600 12px Manrope,sans-serif;cursor:pointer;}
+.toast-close svg {width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;}
+.toast-progress {position:absolute;bottom:0;left:0;right:0;height:2px;background:var(--toast-accent);opacity:.7;transform:scaleX(1);transform-origin:left;pointer-events:none;}
+.toast-announcer {position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;}
+@media(prefers-reduced-motion:reduce){.toast{transition:none!important}.toast-progress{display:none}}

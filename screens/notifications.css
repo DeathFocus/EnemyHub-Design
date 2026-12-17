@@ -99,3 +99,8 @@
 .notice-drawer .drawer-version{
   padding-bottom:4px;
 }
+
+/* Prototype-only controls; no additional screen. */
+.notice-demo{margin:18px 0 10px;display:grid;gap:4px;}
+.notice-demo h3{margin:0 4px 4px;font-size:11px;color:#929ca1;font-weight:600;}
+.side-drawer .notice-demo button{min-height:48px;padding:8px 4px;color:#c5cbcd;font-size:12px;}
