@@ -1,5 +1,5 @@
 import "./navigation.js?v=065";
-import "./interactions.js?v=067";
+import "./interactions.js?v=069";
 
 function fitViewport(){const v=window.visualViewport;const h=Math.min(window.innerHeight,v?v.height:window.innerHeight);if(h>0)document.documentElement.style.setProperty('--available-height',h+'px');}
 fitViewport();window.addEventListener('resize',fitViewport);window.visualViewport?.addEventListener('resize',fitViewport);window.addEventListener('pageshow',fitViewport);
