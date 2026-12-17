@@ -91,5 +91,5 @@ body{height:var(--available-height,100dvh)}.app-shell{max-height:none}.bottom-na
 .magnetic-item.is-active{font-weight:700}
 .magnetic-item:focus-visible{outline:1px solid #aeb8bf;outline-offset:-6px}
 
-/* Wheel shadows end 8px before the machined rims on each side. */
-.magnetic-nav:after{background:linear-gradient(90deg,#1b1e20,transparent 23%,transparent 77%,#1b1e20),linear-gradient(180deg,#000 0%,transparent 100%) center top / calc(100% - 16px) 7px no-repeat,linear-gradient(0deg,#000 0%,transparent 100%) center bottom / calc(100% - 16px) 7px no-repeat;background-blend-mode:normal;}
+/* Independent horizontal fade for wheel shadows; rims retain their original length. */
+.magnetic-nav:after{background:linear-gradient(90deg,#1b1e20 0%,rgba(27,30,32,.88) 7%,rgba(27,30,32,.48) 17%,transparent 32%,transparent 68%,rgba(27,30,32,.48) 83%,rgba(27,30,32,.88) 93%,#1b1e20 100%),linear-gradient(180deg,#000 0%,transparent 100%) center top / calc(100% - 16px) 7px no-repeat,linear-gradient(0deg,#000 0%,transparent 100%) center bottom / calc(100% - 16px) 7px no-repeat;background-blend-mode:normal;}
