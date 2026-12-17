@@ -1,0 +1,62 @@
+/* Local battle marks, not a repeating texture. Only decorative layers change. */
+.app-shell[data-battle-wear] {
+  --battle-strength: .72;
+  --battle-extra: 0;
+}
+.app-shell[data-battle-wear="light"] { --battle-strength: .42; }
+.app-shell[data-battle-wear="medium"] { --battle-strength: .76; }
+.app-shell[data-battle-wear="strong"] { --battle-strength: 1; --battle-extra: .82; }
+.battle-trace { display: none; }
+.app-shell:is([data-battle-wear="light"],[data-battle-wear="medium"],[data-battle-wear="strong"]) .battle-trace {
+  display:block;
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+  user-select:none;
+  z-index:0;
+}
+.app-shell:is([data-battle-wear="light"],[data-battle-wear="medium"],[data-battle-wear="strong"]) :is(.topbar,.contextbar) {
+  position:relative;
+}
+.battle-trace::before,.battle-trace::after {
+  content:"";
+  position:absolute;
+  background-repeat:no-repeat;
+  background-size:contain;
+  pointer-events:none;
+}
+.battle-trace::before { opacity:var(--battle-strength,0); }
+.battle-trace::after { opacity:var(--battle-extra,0); }
+/* A slash close to the lower left edge, away from logo and controls. */
+.battle-trace--header::before {
+  left: 9px; bottom:0; width:55px; height:23px;
+  background-image:url("../assets/illustrations/battle-header.svg");
+}
+.battle-trace--header::after {
+  right:5px; bottom:0; width:38px; height:18px;
+  background-image:url("../assets/illustrations/battle-secondary.svg");
+}
+/* Local nick at the outer corner of the aperture; no wheel layout changes. */
+.app-shell[data-battle-wear] .battle-trace--wheel {
+  z-index:4;
+}
+.battle-trace--wheel::before {
+  left:max(52px,calc(50% - 145px)); bottom:2px; width:35px; height:12px;
+  background-image:url("../assets/illustrations/battle-wheel.svg");
+}
+.battle-trace--wheel::after {
+  right:max(52px,calc(50% - 145px)); bottom:2px; width:26px; height:9px;
+  background-image:url("../assets/illustrations/battle-wheel.svg");
+  transform:scaleX(-1);
+}
+/* An impact at the top corner. The navigation buttons and light remain above. */
+.battle-trace--bottom::before {
+  right:0; top:0; width:58px; height:25px;
+  background-image:url("../assets/illustrations/battle-bottom.svg");
+  transform:scaleX(-1);
+}
+.battle-trace--bottom::after {
+  left:0; top:0; width:38px; height:18px;
+  background-image:url("../assets/illustrations/battle-secondary.svg");
+}
+.battle-wear-control { margin-top:12px; }
