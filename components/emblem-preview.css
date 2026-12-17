@@ -1,41 +1,48 @@
-/* Temporary design-stand treatment: placement and alternative materials. */
+/* Design-stand treatments: the emblem is a stationary part of the shell. */
 .app-shell > .app-emblem {
   position: absolute;
   z-index: -1;
-  top: 50%;
+  top: calc(64px + env(safe-area-inset-top, 0px));
   left: 0;
-  transform: translate(-47%, -50%);
-  --emblem-width: clamp(280px, 94%, 490px);
+  height: calc(115% - 64px - env(safe-area-inset-top, 0px));
+  width: auto;
+  transform: translateX(-50%);
+  /* Keep the native aspect ratio and crop the lower tip behind the bottom bar.
+     Blend the far/right edge and lower surface rather than showing a sticker. */
+  -webkit-mask-image: linear-gradient(90deg, #000 0% 61%, #000c 82%, #0007 100%),
+                      linear-gradient(180deg, #000 0% 51%, #000d 75%, #0006 100%);
+  mask-image: linear-gradient(90deg, #000 0% 61%, #000c 82%, #0007 100%),
+              linear-gradient(180deg, #000 0% 51%, #000d 75%, #0006 100%);
+  -webkit-mask-composite: source-in;
+  mask-composite: intersect;
 }
 .app-shell[data-emblem-preview="off"] > .app-emblem {
   display: none;
 }
+.app-shell:is([data-emblem-preview="relief"], [data-emblem-preview="engraved"]) {
+  background: linear-gradient(160deg, #26292b 0%, #1b1e20 34%, #17191b 70%, #131517 100%);
+}
 .app-shell[data-emblem-preview="relief"] > .app-emblem {
-  --emblem-color: #772a2c;
-  --emblem-light: rgb(231 156 144 / 0.38);
-  --emblem-shade: rgb(0 0 0 / 0.69);
-  --emblem-light-angle: 155deg;
-  --emblem-opacity: 0.85;
-  --emblem-texture-opacity: 0.18;
-  --emblem-edge: drop-shadow(-1px -1px 0 rgb(255 184 174 / 0.32))
-                 drop-shadow(2px 3px 4px rgb(0 0 0 / 0.78));
+  --emblem-color: #572d31;
+  --emblem-material: radial-gradient(ellipse at 68% 7%, #cea49b33 0%, transparent 48%),
+    linear-gradient(155deg, #946b65 0%, #75474a 19%, #603539 38%, #40282c 60%, #292124 79%, #17191b 100%);
+  --emblem-opacity: 0.92;
+  --emblem-texture-opacity: 0.12;
+  --emblem-lighting: url("#emblem-raised-light") drop-shadow(2px 3px 4px #0009);
 }
 .app-shell[data-emblem-preview="engraved"] > .app-emblem {
-  --emblem-color: #211c1e;
-  --emblem-light: rgb(0 0 0 / 0.50);
-  --emblem-shade: rgb(157 86 82 / 0.19);
-  --emblem-light-angle: 155deg;
-  --emblem-opacity: 1;
-  --emblem-texture-opacity: 0.07;
-  --emblem-edge: drop-shadow(-1px -1px 0 rgb(0 0 0 / 0.95))
-                 drop-shadow(1px 1px 0 rgb(178 105 99 / 0.42));
+  --emblem-color: #30282a;
+  --emblem-material: linear-gradient(155deg, #4a4140 0%, #3b3032 22%, #302729 43%, #242225 65%, #181a1c 91%, #151719 100%);
+  --emblem-opacity: 0.94;
+  --emblem-texture-opacity: 0.08;
+  --emblem-lighting: url("#emblem-engraved-light");
 }
 
-/* Cards are almost opaque in the baseline. Only in the two preview modes
-   allow some of the stationary background to show through their material. */
+/* Preserve the cards' original hue and improve foreground separation. Off
+   mode is untouched. The background stays strongest at the left edge/gaps. */
 .app-shell:is([data-emblem-preview="relief"], [data-emblem-preview="engraved"]) .event-card {
-  background: linear-gradient(145deg, rgb(43 47 49 / 0.73),
-    rgb(30 33 35 / 0.79) 60%, rgb(34 38 40 / 0.9));
+  background: linear-gradient(145deg, rgb(43 47 49 / 0.80),
+    rgb(30 33 35 / 0.84) 60%, rgb(34 38 40 / 0.93));
 }
 
 .emblem-preview-control {

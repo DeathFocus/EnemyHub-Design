@@ -1,3 +1,12 @@
+/* Filter definitions are reusable by any transparent emblem. */
+.emblem-filter-defs {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
 /* One presentation mechanism for multiple supplied transparent logos. */
 .emblem {
   --emblem-width: 240px;
@@ -5,6 +14,8 @@
   --emblem-light: rgb(255 255 255 / 0.30);
   --emblem-shade: rgb(0 0 0 / 0.55);
   --emblem-light-angle: 155deg;
+  --emblem-material: linear-gradient(var(--emblem-light-angle),
+    var(--emblem-light), transparent 43%, var(--emblem-shade)), var(--emblem-color);
   --emblem-material-opacity: 1;
   --emblem-texture-opacity: 0.15;
   --emblem-texture-filter: grayscale(1);
@@ -19,7 +30,7 @@
   aspect-ratio: var(--emblem-ratio);
   isolation: isolate;
   opacity: var(--emblem-opacity);
-  filter: var(--emblem-edge);
+  filter: var(--emblem-lighting, var(--emblem-edge));
   pointer-events: none;
 }
 
@@ -58,10 +69,7 @@
   pointer-events: none;
 }
 .emblem::before {
-  background:
-    linear-gradient(var(--emblem-light-angle),
-      var(--emblem-light), transparent 43%, var(--emblem-shade)),
-    var(--emblem-color);
+  background: var(--emblem-material);
   -webkit-mask: var(--emblem-image) center / contain no-repeat;
   mask: var(--emblem-image) center / contain no-repeat;
   mask-mode: alpha;
