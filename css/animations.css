@@ -2,9 +2,8 @@
 
 /* Shared drawer motion: direction is the only variant. */
 :root{--drawer-duration:320ms;--drawer-easing:cubic-bezier(.2,.8,.2,1)}
-.side-drawer{--drawer-offset:-105%;transform:translateX(var(--drawer-offset));visibility:hidden;transition:transform var(--drawer-duration) var(--drawer-easing),visibility 0s linear var(--drawer-duration)}
-.side-drawer[data-side="right"]{--drawer-offset:105%}
-.side-drawer.open{transform:translateX(0);visibility:visible;transition-delay:0s,0s}
+.side-drawer{transform:translateX(var(--drawer-offset));visibility:hidden;pointer-events:none;transition:transform var(--drawer-duration) var(--drawer-easing),visibility 0s linear var(--drawer-duration)}
+.side-drawer.open{transform:translateX(0);visibility:visible;pointer-events:auto;transition-delay:0s,0s}
 .scrim{transition:opacity var(--drawer-duration) var(--drawer-easing),visibility 0s linear var(--drawer-duration)}
 .scrim.visible{transition-delay:0s,0s}
 @media(prefers-reduced-motion:reduce){.side-drawer,.scrim{transition:none}}
