@@ -1,1 +1,3 @@
-export {};
+const nav=document.getElementById('magneticNav');
+nav.addEventListener('click',e=>{const btn=e.target.closest('.magnetic-item');if(!btn)return;nav.querySelectorAll('.magnetic-item').forEach(x=>x.classList.toggle('is-active',x===btn));const light=nav.querySelector('.nav-light');light.style.left=`${[...nav.querySelectorAll('.magnetic-item')].indexOf(btn)*100/3+0}%`;});
+const bottom=document.querySelector('.bottom-nav');bottom.addEventListener('click',e=>{const btn=e.target.closest('.bottom-item');if(!btn)return;const items=[...bottom.querySelectorAll('.bottom-item')];items.forEach(x=>{const active=x===btn;x.classList.toggle('is-active',active);if(active)x.setAttribute('aria-current','page');else x.removeAttribute('aria-current')});const idx=items.indexOf(btn);bottom.querySelector('.bottom-light').style.left=`${(idx+.5)*100/3}%`;});
