@@ -7,7 +7,7 @@
   
   
   <link rel="stylesheet" href="./css/design-system.css?v=brand1">
-  <link rel="stylesheet" href="./css/components.css?v=066">
+  <link rel="stylesheet" href="./css/components.css?v=067">
   <link rel="stylesheet" href="./css/animations.css?v=06">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -17,7 +17,7 @@
 <body>
   <div class="app-shell">
     <header class="topbar">
-      <button class="icon-button menu-trigger" aria-label="Открыть меню" id="menuButton"><span class="hamburger"><i></i><i></i></span></button>
+      <button class="icon-button menu-trigger" aria-label="Открыть меню" id="menuButton" aria-controls="drawer" aria-expanded="false"><span class="hamburger"><i></i><i></i></span></button>
       <a class="brand" href="#" aria-label="EnemyHub, главная"><img src="./assets/logo/enemyhub-mark.svg?v=brand1" alt=""><span class="brand-copy"><b>ENEMYHUB</b><small>NEVEREST <i>×3</i></small></span></a>
       <button class="avatar" aria-label="Личный кабинет">DF</button>
     </header>
@@ -68,8 +68,8 @@
       </button>
       <span class="bottom-light" aria-hidden="true"></span>
     </nav>
-    <div class="scrim" id="scrim"></div><aside class="side-drawer" id="drawer"><div class="drawer-brand">ENEMYHUB <small>NEVEREST ×3</small></div><button>Каталог участников</button><button>Обратная связь</button><button>Администрирование</button><div class="drawer-version">Дизайн-прототип · v0.6.6<br>Сборка интерфейса: typography-066<br>Демоданные</div></aside>
+    <div class="scrim" id="scrim"></div><aside class="side-drawer" id="drawer" role="dialog" aria-modal="true" aria-label="Боковое меню" aria-hidden="true" inert><div class="drawer-header"><div class="drawer-brand"><img src="./assets/logo/enemyhub-mark.svg?v=brand1" alt=""><span>ENEMYHUB<small>NEVEREST ×3</small></span></div><button class="drawer-close" id="drawerClose" aria-label="Закрыть меню"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div><nav class="drawer-links" aria-label="Разделы"><button class="drawer-link" type="button" data-drawer-section="Каталог участников"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/></svg><span>Каталог участников</span><svg class="drawer-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button><button class="drawer-link" type="button" data-drawer-section="Обратная связь"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5H4l2-4a8.5 8.5 0 1 1 15-4.5Z"/><path d="M8 11h8m-8 4h5"/></svg><span>Обратная связь</span><svg class="drawer-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button><button class="drawer-link" type="button" data-drawer-section="Администрирование"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Z"/><path d="m9 12 2 2 4-4"/></svg><span>Администрирование</span><svg class="drawer-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button></nav><div class="drawer-feedback" id="drawerFeedback" role="status"></div><div class="drawer-version"><span>Дизайн-прототип · v0.6.7</span><small>Сборка интерфейса: drawer-067<br>Демоданные</small></div></aside>
     <section class="detail-sheet" id="detailSheet" aria-hidden="true"><div class="sheet-handle"></div><button class="sheet-close" id="closeSheet">×</button><div class="sheet-kicker">РЕЙД · ЭПОХАЛЬНЫЙ</div><h2 id="sheetTitle">Цитадель Ледяной Короны</h2><p>17 декабря · 20:00—23:30 МСК · Организатор DeathFocus</p><div class="sheet-placeholder">Здесь будет подробный экран сбора: состав, роли, готовность и история.</div><button class="primary-button" id="sheetAction">Открыть состав</button></section>
   </div>
-  <script type="module" src="./js/app.js?v=065"></script>
+  <script type="module" src="./js/app.js?v=067"></script>
 </body></html>
