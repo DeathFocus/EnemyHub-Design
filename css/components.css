@@ -91,5 +91,7 @@ body{height:var(--available-height,100dvh)}.app-shell{max-height:none}.bottom-na
 .magnetic-item.is-active{font-weight:700}
 .magnetic-item:focus-visible{outline:1px solid #aeb8bf;outline-offset:-6px}
 
-/* Independent horizontal fade for wheel shadows; rims retain their original length. */
-.magnetic-nav:after{background:linear-gradient(90deg,#1b1e20 0%,rgba(27,30,32,.88) 7%,rgba(27,30,32,.48) 17%,transparent 32%,transparent 68%,rgba(27,30,32,.48) 83%,rgba(27,30,32,.88) 93%,#1b1e20 100%),linear-gradient(180deg,#000 0%,transparent 100%) center top / calc(100% - 16px) 7px no-repeat,linear-gradient(0deg,#000 0%,transparent 100%) center bottom / calc(100% - 16px) 7px no-repeat;background-blend-mode:normal;}
+/* Independent shadow opacity: smooth horizontal and vertical falloff, separate from rims. */
+.magnetic-nav:after{background:linear-gradient(90deg,#1b1e20,transparent 23%,transparent 77%,#1b1e20);box-shadow:none}
+.magnetic-nav:before{inset:2px 8px;background:linear-gradient(180deg,#000 0%,rgba(0,0,0,.65) 7%,rgba(0,0,0,.2) 16%,transparent 29%,transparent 71%,rgba(0,0,0,.2) 84%,rgba(0,0,0,.65) 93%,#000 100%);mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.08) 8%,rgba(0,0,0,.35) 17%,rgba(0,0,0,.8) 29%,#000 40%,#000 60%,rgba(0,0,0,.8) 71%,rgba(0,0,0,.35) 83%,rgba(0,0,0,.08) 92%,transparent 100%);z-index:2;pointer-events:none}
+.wheel-surface{z-index:0}
