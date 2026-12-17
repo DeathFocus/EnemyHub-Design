@@ -1,4 +1,4 @@
-import "./navigation.js?v=06";
+import "./navigation.js?v=wheel1";
 import "./interactions.js?v=06";
 
 function fitViewport(){const v=window.visualViewport;const h=Math.min(window.innerHeight,v?v.height:window.innerHeight);if(h>0)document.documentElement.style.setProperty('--available-height',h+'px');}
