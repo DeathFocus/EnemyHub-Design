@@ -6,19 +6,19 @@
   
   
   
-  <link rel="stylesheet" href="./css/design-system.css?v=brand1">
-  <link rel="stylesheet" href="./css/components.css?v=9b5243f5">
-  <link rel="stylesheet" href="./css/animations.css?v=06">
+  <link rel="stylesheet" href="../css/design-system.css?v=brand1">
+  <link rel="stylesheet" href="../css/components.css?v=9b5243f5">
+  <link rel="stylesheet" href="../css/animations.css?v=06">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;family=Orbitron:wght@500;700&amp;display=swap" rel="stylesheet">
-  <link rel="icon" type="image/svg+xml" href="./assets/logo/enemyhub-mark.svg?v=brand1">
+  <link rel="icon" type="image/svg+xml" href="../assets/logo/enemyhub-mark.svg?v=brand1">
 </head>
 <body>
   <div class="app-shell">
     <header class="topbar">
       <button class="icon-button menu-trigger" aria-label="Открыть меню" id="menuButton"><span class="hamburger"><i></i><i></i></span></button>
-      <a class="brand" href="#" aria-label="EnemyHub, главная"><img src="./assets/logo/enemyhub-mark.svg?v=brand1" alt=""><span class="brand-copy"><b>ENEMYHUB</b><small>NEVEREST <i>×3</i></small></span></a>
+      <a class="brand" href="#" aria-label="EnemyHub, главная"><img src="../assets/logo/enemyhub-mark.svg?v=brand1" alt=""><span class="brand-copy"><b>ENEMYHUB</b><small>NEVEREST <i>×3</i></small></span></a>
       <button class="avatar" aria-label="Личный кабинет">DF</button>
     </header>
     <div class="contextbar">
@@ -72,7 +72,7 @@
     <section class="detail-sheet" id="detailSheet" aria-hidden="true"><div class="sheet-handle"></div><button class="sheet-close" id="closeSheet">×</button><div class="sheet-kicker">РЕЙД · ЭПОХАЛЬНЫЙ</div><h2 id="sheetTitle">Цитадель Ледяной Короны</h2><p>17 декабря · 20:00—23:30 МСК · Организатор DeathFocus</p><div class="sheet-placeholder">Здесь будет подробный экран сбора: состав, роли, готовность и история.</div><button class="primary-button" id="sheetAction">Открыть состав</button></section>
   </div>
   <script type="module">
-import "./js/interactions.js?v=06";
+import "../js/interactions.js?v=06";
 const nav=document.getElementById('magneticNav'), originals=[...nav.querySelectorAll('.magnetic-item')], labels=originals.map(b=>b.textContent), n=labels.length;
 const nodes=Array.from({length:15},(_,j)=>{const b=originals[j%n].cloneNode(true);b.classList.remove('is-active');b.style.fontWeight='600';nav.append(b);return b});originals.forEach(b=>b.remove());
 let pos=1,goal=1,drag=null,frame=0,start=0,from=1,duration=0,dirty=true;
