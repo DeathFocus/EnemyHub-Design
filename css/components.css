@@ -97,3 +97,12 @@ body{height:var(--available-height,100dvh)}.app-shell{max-height:none}.bottom-na
 
 /* Closed milled aperture: fixed 2px side bevels. */
 .magnetic-nav:after{box-sizing:border-box;border-left:2px solid #41474b;border-right:2px solid #41474b;mask-image:none;-webkit-mask-image:none;background:linear-gradient(90deg,#090b0c 0,transparent 12%,transparent 88%,#090b0c 100%);box-shadow:inset 0 7px 8px -4px #000,inset 0 -7px 8px -4px #000;}
+
+/* Unified graphite header: subdued recessed mechanism, unchanged geometry. */
+.topbar{background:linear-gradient(180deg,#202426,#1d2022);border:0}
+.contextbar{background:linear-gradient(180deg,#1d2022,#1b1e20);border:0;box-shadow:inset 0 -1px #363c3f}
+.topbar .icon-button,.contextbar .icon-button,.contextbar .back-button{color:#969da1}
+.magnetic-nav:before{background:#111416}
+.wheel-surface{background:linear-gradient(90deg,#111416,#1b2023 18%,#282d30 42%,#292e31 50%,#252a2d 65%,#191d20 85%,#111416)}
+.magnetic-nav:after{border-top-color:#111416;border-bottom-color:#454b4f;border-left-color:#343a3d;border-right-color:#343a3d;background:linear-gradient(90deg,#111416,transparent 12%,transparent 88%,#111416);box-shadow:inset 0 7px 8px -4px rgba(0,0,0,.8),inset 0 -7px 8px -4px rgba(0,0,0,.65)}
+.magnetic-item,.magnetic-item.is-active{color:#dce1e4}
