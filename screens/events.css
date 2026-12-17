@@ -1,0 +1,385 @@
+/* screens/events.css */
+.content::-webkit-scrollbar{
+  display:none;
+}
+
+.date-heading{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  margin:2px 2px 11px;
+  color:#899195;
+}
+
+.date-heading span{
+  font-size:9px;
+  font-weight:700;
+  letter-spacing:1.7px;
+}
+
+.date-heading time{
+  font-size:11px;
+  color:#697276;
+}
+
+.date-heading:after{
+  content:"";
+  height:1px;
+  flex:1;
+  background:linear-gradient(90deg,#69727655,transparent);
+}
+
+.next-day{
+  margin-top:24px;
+}
+
+.event-card{
+  position:relative;
+  overflow:hidden;
+  margin-bottom:13px;
+  padding:13px 14px 0;
+  border-radius:var(--radius);
+  background:linear-gradient(145deg,rgba(43,47,49,.97),rgba(30,33,35,.98) 60%,#222628);
+  border:1px solid rgba(213,220,219,.13);
+  box-shadow:0 8px 22px #0003,inset 0 1px 0 #ffffff0b;
+}
+
+.event-card:before{
+  content:"";
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+  background:linear-gradient(115deg,#ffffff06,transparent 36%);
+}
+
+.event-card.featured{
+  border-color:rgba(200,209,205,.2);
+}
+
+.card-art{
+  height:84px;
+  position:absolute;
+  right:0;
+  top:0;
+  width:58%;
+  opacity:.48;
+  pointer-events:none;
+  overflow:hidden;
+  mask-image:linear-gradient(90deg,transparent 0%,#000 55%,#000 100%),linear-gradient(0deg,transparent 0%,#000 65%);
+  mask-composite:intersect;
+}
+
+.card-art:before,.card-art:after{
+  content:"";
+  position:absolute;
+  border:1px solid #c0c8c4;
+  border-radius:50%;
+  transform:rotate(-25deg);
+  opacity:.28;
+}
+
+.card-art:before{
+  width:150px;
+  height:150px;
+  right:12px;
+  top:-91px;
+  box-shadow:0 0 0 9px #aab4ae0a,0 0 0 19px #aab4ae0a;
+}
+
+.card-art:after{
+  width:90px;
+  height:90px;
+  right:40px;
+  top:-60px;
+}
+
+.art-raid{
+  background:radial-gradient(ellipse at 78% 15%,#9aa6a033,transparent 60%);
+}
+
+.art-dungeon{
+  background:radial-gradient(ellipse at 80% 10%,#b5a27c2b,transparent 65%);
+}
+
+.art-pvp{
+  background:radial-gradient(ellipse at 80% 10%,#9d77722b,transparent 65%);
+}
+
+.art-rune{
+  position:absolute;
+  right:56px;
+  top:9px;
+  font-size:43px;
+  color:#d1d8d3;
+  text-shadow:0 0 18px #dce7e255;
+}
+
+.art-label{
+  position:absolute;
+  right:12px;
+  bottom:10px;
+  font-size:7px;
+  letter-spacing:2px;
+  color:#b8c0bc;
+}
+
+.tag{
+  font-size:8px;
+  font-weight:700;
+  letter-spacing:1.1px;
+  padding:4px 6px;
+  border-radius:4px;
+  border:1px solid #aeb8b233;
+  color:#c0c8c5;
+}
+
+.tag-raid{
+  color:#c4cbd0;
+}
+
+.tag-dungeon{
+  color:#c6b89a;
+  border-color:#bda77c44;
+}
+
+.tag-pvp{
+  color:#c29b94;
+  border-color:#bd858044;
+}
+
+.difficulty{
+  padding-left:8px;
+  border-left:1px solid #737b7b55;
+}
+
+.event-card h2{
+  position:relative;
+  margin:10px 0 10px;
+  font-size:17px;
+  line-height:1.25;
+  letter-spacing:-.35px;
+  font-weight:600;
+  color:#e4e7e5;
+}
+
+.event-details b{
+  font-weight:550;
+  color:#cbd0ce;
+}
+
+.detail-icon{
+  font-size:14px;
+  color:#aab3af;
+}
+
+.detail-separator{
+  height:11px;
+  width:1px;
+  background:#7c858555;
+  margin:0 2px;
+}
+
+.role-count{
+  display:grid;
+  grid-template-columns:15px auto;
+  grid-template-rows:14px 11px;
+  column-gap:5px;
+  align-items:center;
+}
+
+.role-symbol{
+  grid-row:1/3;
+  font-size:12px;
+}
+
+.role-symbol.tank{
+  color:#93a9b5;
+}
+
+.role-symbol.heal{
+  color:#9eb8a1;
+}
+
+.role-symbol.dps{
+  color:#c2a18e;
+}
+
+.role-count b{
+  font-size:10px;
+  font-weight:650;
+  color:#d5dad7;
+}
+
+.role-count small{
+  font-size:8px;
+  color:#7f898b;
+}
+
+.reserve{
+  margin-left:auto;
+  font-size:9px;
+  color:#929b9b;
+}
+
+.signup-state{
+  font-size:9px;
+  color:#a9b7ac;
+  display:flex;
+  align-items:center;
+  gap:5px;
+}
+
+.signup-state b{
+  font-weight:500;
+  color:#bfc8c1;
+}
+
+.signup-state.muted{
+  color:#828c8d;
+}
+
+.state-check{
+  display:grid;
+  place-items:center;
+  width:14px;
+  height:14px;
+  border:1px solid #829d87;
+  border-radius:50%;
+  font-size:9px;
+  color:#b4c9b8;
+}
+
+.text-action{
+  border:0;
+  background:none;
+  color:#c5ccca;
+  font:600 10px Manrope,sans-serif;
+  cursor:pointer;
+  padding:9px 0 9px 10px;
+}
+
+.text-action span{
+  font-size:16px;
+  vertical-align:-1px;
+  margin-left:4px;
+  color:#899392;
+}
+
+.compact-card .card-art{
+  height:70px;
+}
+
+.compact-card h2{
+  margin-top:8px;
+}
+
+.compact-card .composition{
+  display:none;
+}
+
+.content{
+  overflow:auto;
+  padding:17px 17px calc(100px + env(safe-area-inset-bottom));
+  scrollbar-width:none;
+  overscroll-behavior:contain;
+  min-height:0;
+  flex:1 1 0;
+  overflow-y:auto;
+  overflow-x:hidden;
+  padding-top:12px;
+  padding-bottom:76px;
+  overflow-anchor:none;
+  -webkit-overflow-scrolling:touch;
+}
+
+.create-button{
+  position:absolute;
+  z-index:4;
+  border-radius:50%;
+  border:1px solid #d5dcda55;
+  background:linear-gradient(145deg,#c8cfcb,#7f8985);
+  color:#1b2020;
+  font-size:27px;
+  font-weight:300;
+  box-shadow:0 5px 18px #0008,inset 0 1px 1px #fff9;
+  cursor:pointer;
+  bottom:calc(74px + env(safe-area-inset-bottom,0px));
+  right:12px;
+  width:44px;
+  height:44px;
+}
+
+.card-footer{
+  border-top:1px solid #ffffff0c;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  position:relative;
+  min-height:44px;
+  height:auto;
+  gap:6px;
+  flex-wrap:wrap;
+}
+
+.event-details{
+  display:flex;
+  align-items:center;
+  gap:7px;
+  position:relative;
+  font-size:10px;
+  color:#929b9d;
+  white-space:normal;
+  flex-wrap:wrap;
+}
+
+.event-meta{
+  position:relative;
+  display:flex;
+  align-items:center;
+  gap:9px;
+  color:#90999b;
+  font-size:10px;
+  height:auto;
+  min-height:20px;
+  flex-wrap:wrap;
+}
+
+.demo-label{
+  font-size:10px;
+  color:var(--muted);
+  margin:0 2px 12px;
+}
+
+.composition{
+  display:flex;
+  align-items:center;
+  gap:17px;
+  margin-top:16px;
+  padding:11px 0 10px;
+  border-top:1px solid #ffffff0c;
+  flex-wrap:wrap;
+}
+
+@media(max-width:370px){
+.content{
+  padding-left:12px;
+  padding-right:12px;
+}
+.event-card{
+  padding-left:11px;
+  padding-right:11px;
+}
+.event-card h2{
+  font-size:15px;
+}
+.event-details{
+  font-size:9px;
+  gap:5px;
+}
+.composition{
+  gap:12px;
+}
+.signup-state{
+  font-size:8px;
+}
+}

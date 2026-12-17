@@ -1,0 +1,77 @@
+/* components/sheet.css */
+.sheet-handle{
+  height:4px;
+  width:38px;
+  border-radius:4px;
+  background:#89939266;
+  margin:0 auto 17px;
+}
+
+.sheet-close{
+  position:absolute;
+  right:17px;
+  top:13px;
+  border:0;
+  background:none;
+  color:#aeb7b4;
+  font-size:24px;
+}
+
+.sheet-kicker{
+  font-size:9px;
+  letter-spacing:1.6px;
+  color:#aeb8b2;
+}
+
+.detail-sheet h2{
+  font-size:22px;
+  margin:9px 0;
+}
+
+.detail-sheet p{
+  font-size:11px;
+  color:#9da7a3;
+}
+
+.sheet-placeholder{
+  padding:18px;
+  margin:20px 0;
+  background:#171b1c;
+  border:1px solid #ffffff12;
+  border-radius:12px;
+  color:#84908c;
+  font-size:12px;
+  line-height:1.5;
+}
+
+.primary-button{
+  width:100%;
+  height:46px;
+  border:1px solid #d5ddd955;
+  border-radius:10px;
+  background:linear-gradient(180deg,#c3cbc6,#8f9b95);
+  color:#1c2220;
+  font:650 12px Manrope,sans-serif;
+}
+
+.detail-sheet{
+  position:absolute;
+  z-index:10;
+  left:50%;
+  width:min(520px,100%);
+  padding:13px 22px calc(24px + env(safe-area-inset-bottom));
+  background:linear-gradient(155deg,#303638,#1d2224 65%);
+  border:1px solid #cbd4d02b;
+  border-bottom:0;
+  border-radius:22px 22px 0 0;
+  box-shadow:0 -15px 55px #0009;
+  bottom:0;
+  max-height:90%;
+  overflow:auto;
+}
+
+@media(min-width:700px){
+.detail-sheet{
+  border-radius:22px;
+}
+}
