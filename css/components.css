@@ -86,8 +86,11 @@ body{height:var(--available-height,100dvh)}.app-shell{max-height:none}.bottom-na
 .magnetic-nav{height:44px;display:block;overflow:hidden;perspective:340px;touch-action:pan-y;cursor:grab;isolation:isolate;min-width:0}
 .magnetic-nav:before{inset:2px 0;border-radius:0;background:linear-gradient(90deg,#1b1e20,#101214 20%,#101214 80%,#1b1e20);box-shadow:none;z-index:0}
 .wheel-surface{position:absolute;inset:5px 0;background:linear-gradient(90deg,#0b0d0e,#1c2023 18%,#343a3e 42%,#383e42 50%,#292e31 65%,#15181a 85%,#090b0c);pointer-events:none;mask-image:linear-gradient(90deg,transparent,#000 15%,#000 85%,transparent);z-index:0}
-.magnetic-nav:after{content:"";position:absolute;inset:2px 0;pointer-events:none;z-index:500;background:linear-gradient(90deg,#1b1e20,transparent 23%,transparent 77%,#1b1e20);border-top:1px solid #41474b;border-bottom:1px solid #687075;box-shadow:inset 0 7px 8px -4px #000,inset 0 -7px 8px -4px #000;mask-image:linear-gradient(90deg,transparent,#000 20%,#000 80%,transparent)}
+.magnetic-nav:after{content:"";position:absolute;inset:2px 0;pointer-events:none;z-index:500;background:linear-gradient(90deg,#1b1e20,transparent 23%,transparent 77%,#1b1e20);border-top:1px solid #41474b;border-bottom:1px solid #687075;box-shadow:none;mask-image:linear-gradient(90deg,transparent,#000 20%,#000 80%,transparent)}
 .magnetic-item,.magnetic-item.is-active{position:absolute;left:50%;top:50%;width:86px;height:44px;margin:-22px 0 0 -43px;min-width:0;padding:0;white-space:nowrap;font:600 13px Manrope,Arial,sans-serif;color:#e5e9ec;text-shadow:0 1px 2px #000;transition:none;transform:none;appearance:none;-webkit-tap-highlight-color:transparent}
 .magnetic-item.is-active{font-weight:700}
 .magnetic-item:focus-visible{outline:1px solid #aeb8bf;outline-offset:-6px}
 
+
+/* Shadow-only taper: keep original surface, rim mask and wheel geometry. */
+.magnetic-nav:after{background:linear-gradient(90deg,#1b1e20,transparent 23%,transparent 77%,#1b1e20),radial-gradient(ellipse 50% 100% at 50% 0%,#000 0%,rgba(0,0,0,.85) 45%,rgba(0,0,0,.35) 72%,transparent 100%) center top / calc(100% - 16px) 7px no-repeat,radial-gradient(ellipse 50% 100% at 50% 100%,#000 0%,rgba(0,0,0,.85) 45%,rgba(0,0,0,.35) 72%,transparent 100%) center bottom / calc(100% - 16px) 7px no-repeat;}
