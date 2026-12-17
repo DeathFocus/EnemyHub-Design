@@ -1,0 +1,11 @@
+import React,{useState} from 'https://esm.sh/react@18.3.1';
+import {createRoot} from 'https://esm.sh/react-dom@18.3.1/client?deps=react@18.3.1';
+import {useKeenSlider} from 'https://esm.sh/keen-slider@6.8.6/react?deps=react@18.3.1';
+const h=React.createElement;
+function Wheel({items,loop,onChange}){
+ const [active,setActive]=useState(1);
+ const [ref,instance]=useKeenSlider({initial:1,loop,mode:'free-snap',slides:{perView:3,origin:'center'},detailsChanged(s){const d=s.track.details;if(!d)return;s.slides.forEach((el,i)=>{const x=(d.slides[i].distance-1/3)*3;const a=x*.55;const label=el.firstElementChild;if(label){label.style.opacity=String(Math.max(0,Math.cos(a))**3);label.style.transform='perspective(340px) rotateY('+(-a*180/Math.PI)+'deg)';}})},slideChanged(s){const i=s.track.details.rel;setActive(i);onChange(items[i]);}});
+ return h('div',{className:'magnetic-nav'},h('span',{className:'wheel-surface','aria-hidden':true}),h('div',{ref,className:'keen-slider',style:{position:'relative',zIndex:2},onKeyDown:e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();instance.current?.[e.key==='ArrowLeft'?'prev':'next']();}}},items.map((name,i)=>h('div',{className:'keen-slider__slide',key:i},h('button',{className:'wheel-label','aria-pressed':active===i,onClick:()=>instance.current?.moveToIdx(i)},name)))));
+}
+function App(){const [count,setCount]=useState(3),[loop,setLoop]=useState(true),[selected,setSelected]=useState('Мои');const items=Array.from({length:count},(_,i)=>['Все','Мои','История'][i]??'Раздел '+(i+1));return h(React.Fragment,null,h('label',null,'Вкладок: ',h('select',{value:count,onChange:e=>{setCount(+e.target.value);setSelected('Мои')}},[3,5,10,20].map(n=>h('option',{key:n,value:n},n)))),h('label',null,h('input',{type:'checkbox',checked:loop,onChange:e=>{setLoop(e.target.checked);setSelected('Мои')}}),' Бесконечное вращение'),h(Wheel,{key:count+':'+loop,items,loop,onChange:setSelected}),h('output',null,'Выбрано: '+selected));}
+createRoot(document.getElementById('root')).render(h(App));
