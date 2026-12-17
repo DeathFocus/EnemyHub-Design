@@ -109,3 +109,6 @@ body{height:var(--available-height,100dvh)}.app-shell{max-height:none}.bottom-na
 
 /* Match header controls without changing disabled behavior. */
 .contextbar .back-button:disabled{opacity:1;color:#969da1;cursor:default}
+
+/* React wheel: preserve the approved aperture and surface. */
+.wheel-mount,.wheel-track{position:absolute;inset:0;touch-action:pan-y;user-select:none;-webkit-user-select:none;perspective:340px;z-index:2}.wheel-track .magnetic-item{font-weight:600;transition:none;will-change:transform,opacity}.wheel-static{display:flex;height:100%;justify-content:center;align-items:center}.wheel-static .wheel-label{flex:1;background:none;border:0;color:#dce1e4;font:600 13px Manrope,Arial,sans-serif}.wheel-static .wheel-label[aria-pressed=true]{color:white}
