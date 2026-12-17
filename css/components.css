@@ -100,9 +100,12 @@ body{height:var(--available-height,100dvh)}.app-shell{max-height:none}.bottom-na
 
 /* Unified graphite header: subdued recessed mechanism, unchanged geometry. */
 .topbar{background:linear-gradient(180deg,#202426,#1d2022);border:0}
-.contextbar{background:linear-gradient(180deg,#1d2022,#1b1e20);border:0;box-shadow:inset 0 -1px #363c3f}
+.contextbar{background:linear-gradient(180deg,#1d2022,#1b1e20);border:0;box-shadow:none}
 .topbar .icon-button,.contextbar .icon-button,.contextbar .back-button{color:#969da1}
 .magnetic-nav:before{background:#111416}
 .wheel-surface{background:linear-gradient(90deg,#111416,#1b2023 18%,#282d30 42%,#292e31 50%,#252a2d 65%,#191d20 85%,#111416)}
 .magnetic-nav:after{border-top-color:#111416;border-bottom-color:#454b4f;border-left-color:#343a3d;border-right-color:#343a3d;background:linear-gradient(90deg,#111416,transparent 12%,transparent 88%,#111416);box-shadow:inset 0 7px 8px -4px rgba(0,0,0,.8),inset 0 -7px 8px -4px rgba(0,0,0,.65)}
 .magnetic-item,.magnetic-item.is-active{color:#dce1e4}
+
+/* Match header controls without changing disabled behavior. */
+.contextbar .back-button:disabled{opacity:1;color:#969da1;cursor:default}
