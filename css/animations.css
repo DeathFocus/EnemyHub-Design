@@ -1,9 +1,14 @@
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition-duration:.01ms!important;animation-duration:.01ms!important;animation-iteration-count:1!important}}
 
 /* Shared drawer motion: direction is the only variant. */
-:root{--drawer-duration:320ms;--drawer-easing:cubic-bezier(.2,.8,.2,1)}
-.side-drawer{transform:translateX(var(--drawer-offset));visibility:hidden;pointer-events:none;transition:transform var(--drawer-duration) var(--drawer-easing),visibility 0s linear var(--drawer-duration)}
+:root{--motion-easing:cubic-bezier(.2,.8,.2,1);--drawer-duration:320ms;--sheet-duration:350ms;--nav-duration:380ms}
+.side-drawer{transform:translateX(var(--drawer-offset));visibility:hidden;pointer-events:none;transition:transform var(--drawer-duration) var(--motion-easing),visibility 0s linear var(--drawer-duration)}
 .side-drawer.open{transform:translateX(0);visibility:visible;pointer-events:auto;transition-delay:0s,0s}
-.scrim{transition:opacity var(--drawer-duration) var(--drawer-easing),visibility 0s linear var(--drawer-duration)}
+.scrim{transition:opacity var(--drawer-duration) var(--motion-easing),visibility 0s linear var(--drawer-duration)}
 .scrim.visible{transition-delay:0s,0s}
 @media(prefers-reduced-motion:reduce){.side-drawer,.scrim{transition:none}}
+
+/* Bottom sheet uses the same visibility lifecycle as drawers, on its own axis. */
+.detail-sheet{transform:translate(-50%,105%);visibility:hidden;pointer-events:none;transition:transform var(--sheet-duration) var(--motion-easing),visibility 0s linear var(--sheet-duration)}
+.detail-sheet.open{transform:translate(-50%,0);visibility:visible;pointer-events:auto;transition-delay:0s,0s}
+@media(prefers-reduced-motion:reduce){.detail-sheet{transition:none}}
