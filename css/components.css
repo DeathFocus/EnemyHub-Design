@@ -76,3 +76,6 @@ body{height:var(--available-height,100dvh)}.app-shell{max-height:none}.bottom-na
 
 /* Approved brand identity: Orbitron lockup, transparent EH mark. */
 .brand{gap:9px;min-width:0}.brand img{width:30px;height:35px;flex:none;filter:none}.brand-copy{gap:4px;text-align:center;min-width:0}.brand-copy b{font-family:Orbitron,Arial,sans-serif;font-weight:700;font-size:clamp(10px,3.15vw,14px);letter-spacing:.075em;white-space:nowrap;color:#e0e5e8;background:linear-gradient(180deg,#f3f5f6,#a4adb4);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}.brand-copy small{font-family:Orbitron,Arial,sans-serif;font-weight:500;font-size:clamp(6px,1.8vw,8px);letter-spacing:.14em;white-space:nowrap;color:#aab2b8}.brand-copy small i{color:inherit}.drawer-brand{font-family:Orbitron,Arial,sans-serif}
+
+/* Compact lockup: text centered within the vertical hexagon edge. */
+.brand{gap:2.5px}.brand img{width:30px;height:35px}.brand-copy{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;height:16.5px;flex:none}.brand-copy b{font-size:10px;line-height:10px;letter-spacing:.075em}.brand-copy small{font-size:4.5px;line-height:5.5px;letter-spacing:.14em;text-align:center}
