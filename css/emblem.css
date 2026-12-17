@@ -1,0 +1,75 @@
+/* One presentation mechanism for multiple supplied transparent logos. */
+.emblem {
+  --emblem-width: 240px;
+  --emblem-color: var(--silver, #c5cbcd);
+  --emblem-light: rgb(255 255 255 / 0.30);
+  --emblem-shade: rgb(0 0 0 / 0.55);
+  --emblem-light-angle: 155deg;
+  --emblem-material-opacity: 1;
+  --emblem-texture-opacity: 0.15;
+  --emblem-texture-filter: grayscale(1);
+  --emblem-texture-blend: soft-light;
+  --emblem-opacity: 1;
+  --emblem-edge: drop-shadow(-0.5px -0.5px 0 rgb(255 255 255 / 0.2))
+                 drop-shadow(1px 2px 2px rgb(0 0 0 / 0.5));
+
+  display: block;
+  position: relative;
+  width: var(--emblem-width);
+  aspect-ratio: var(--emblem-ratio);
+  isolation: isolate;
+  opacity: var(--emblem-opacity);
+  filter: var(--emblem-edge);
+  pointer-events: none;
+}
+
+/* Source-specific geometry only; separate from visual treatments. */
+.emblem--enemyhub {
+  --emblem-image: url("../assets/logo/enemyhub-mark.svg");
+  --emblem-ratio: 120 / 138;
+}
+.emblem--horde {
+  --emblem-image: url("../assets/logo/horde-logo.webp");
+  --emblem-ratio: 465 / 600;
+  --emblem-color: #9e242c;
+}
+
+/* Optional original appearance. This also preserves EnemyHub's metallic colors. */
+.emblem--original {
+  --emblem-material-opacity: 0;
+  --emblem-texture-opacity: 1;
+  --emblem-texture-filter: none;
+  --emblem-texture-blend: normal;
+  --emblem-edge: none;
+}
+.emblem--flat {
+  --emblem-light: transparent;
+  --emblem-shade: transparent;
+  --emblem-material-opacity: 1;
+  --emblem-texture-opacity: 0;
+  --emblem-edge: none;
+}
+
+.emblem::before,
+.emblem::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.emblem::before {
+  background:
+    linear-gradient(var(--emblem-light-angle),
+      var(--emblem-light), transparent 43%, var(--emblem-shade)),
+    var(--emblem-color);
+  -webkit-mask: var(--emblem-image) center / contain no-repeat;
+  mask: var(--emblem-image) center / contain no-repeat;
+  mask-mode: alpha;
+  opacity: var(--emblem-material-opacity);
+}
+.emblem::after {
+  background: var(--emblem-image) center / contain no-repeat;
+  filter: var(--emblem-texture-filter);
+  mix-blend-mode: var(--emblem-texture-blend);
+  opacity: var(--emblem-texture-opacity);
+}
