@@ -16,3 +16,10 @@
 .ce-open .ce-context-title{opacity:1;transform:translateX(0)}
 .ce-open .contextbar .back-button{color:var(--silver-bright)}
 @media(prefers-reduced-motion:reduce){.ce-panel,.app-shell>.pull-refresh,.app-shell>.bottom-nav,.ce-context-title,.magnetic-nav .wheel-mount{transition:none!important}}
+
+/* Roster steppers: independent touch targets and consistent row rhythm. */
+#ce-roster{display:grid;gap:8px;margin-top:8px}
+.ce-panel .ce-role{display:grid;grid-template-columns:minmax(0,1fr) 44px 36px 44px;gap:8px;align-items:center;min-height:44px}
+.ce-panel .ce-role button{width:44px;height:44px;min-height:44px;padding:0;font-size:20px;line-height:1}
+.ce-panel .ce-role output{width:auto;font-variant-numeric:tabular-nums;font-weight:700}
+#ce-remaining{margin-top:8px}
