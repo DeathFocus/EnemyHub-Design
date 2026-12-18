@@ -146,6 +146,7 @@
 }
 
 .contextbar{
+  position:relative;
   flex:none;
   display:grid;
   align-items:center;
@@ -169,3 +170,15 @@
   color:#969da1;
   cursor:default;
 }
+
+/* Shared machined edge; shadow overlays scrolling content without intercepting input. */
+.contextbar::after,.bottom-nav::after{
+  content:"";position:absolute;left:0;right:0;height:1px;
+  background:var(--content-edge-light);pointer-events:none;z-index:3;
+}
+.contextbar::before,.bottom-nav::before{
+  content:"";position:absolute;left:0;right:0;height:var(--content-edge-depth);
+  pointer-events:none;z-index:2;
+}
+.contextbar::after{bottom:0}
+.contextbar::before{top:100%;background:linear-gradient(to bottom,rgba(0,0,0,.8),transparent)}
