@@ -2,8 +2,8 @@
 /* Shared shell transition; engraved header and aperture remain mounted. */
 .ce-panel{inset:auto 0 0;z-index:2;transform:translate3d(100%,0,0);opacity:0;pointer-events:none;transition:transform 320ms cubic-bezier(.2,.8,.2,1),opacity 260ms ease}
 .ce-open .ce-panel{transform:translate3d(0,0,0);opacity:1;pointer-events:auto}
-.app-shell>.pull-refresh{transition:transform 320ms cubic-bezier(.2,.8,.2,1),opacity 260ms ease}
-.ce-open>.pull-refresh{transform:translate3d(-25%,0,0);opacity:0;pointer-events:none}
+.app-shell #events-root>.pull-refresh{transition:transform 320ms cubic-bezier(.2,.8,.2,1),opacity 260ms ease}
+.ce-open #events-root>.pull-refresh{transform:translate3d(-25%,0,0);opacity:0;pointer-events:none}
 .app-shell>.bottom-nav{transition:opacity 180ms ease}
 .ce-open>.bottom-nav{opacity:0;pointer-events:none}
 .ce-open>.create-button{opacity:0;pointer-events:none}
@@ -15,7 +15,7 @@
 .ce-open .magnetic-nav .wheel-mount,.ce-open .magnetic-nav>.magnetic-item{opacity:0!important;pointer-events:none;transform:translateX(-25%)}
 .ce-open .ce-context-title{opacity:1;transform:translateX(0)}
 .ce-open .contextbar .back-button{color:var(--silver-bright)}
-@media(prefers-reduced-motion:reduce){.ce-panel,.app-shell>.pull-refresh,.app-shell>.bottom-nav,.ce-context-title,.magnetic-nav .wheel-mount{transition:none!important}}
+@media(prefers-reduced-motion:reduce){.ce-panel,.app-shell #events-root>.pull-refresh,.app-shell>.bottom-nav,.ce-context-title,.magnetic-nav .wheel-mount{transition:none!important}}
 
 /* Roster steppers: independent touch targets and consistent row rhythm. */
 #ce-roster{display:grid;gap:8px;margin-top:8px}

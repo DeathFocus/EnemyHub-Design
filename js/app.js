@@ -1,4 +1,5 @@
 import '../src/Panels.jsx';
+import '../src/Toast.jsx';
 import '../src/BottomNav.jsx';
 import '../components/wheel.js';
 import '../src/Events.jsx';
