@@ -1,6 +1,6 @@
 import '../src/Panels.jsx';
-import '../src/Toast.jsx';
-import '../src/BottomNav.jsx';
+import '../src/mountToast.jsx';
+import '../src/mountBottomNav.jsx';
 import '../components/wheel.js';
 import '../src/Events.jsx';
 

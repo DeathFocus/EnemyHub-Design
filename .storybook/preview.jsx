@@ -1,0 +1,10 @@
+import React from 'react';
+import '../css/design-system.css';
+import '../css/animations.css';
+import '../components/metal-button.css';
+import '../components/bottom-nav.css';
+import '../components/toast.css';
+import '../components/pull-refresh.css';
+import '../screens/events.css';
+import './preview.css';
+export default {parameters:{layout:'centered',backgrounds:{disable:true},controls:{expanded:true},viewport:{viewports:{mobile320:{name:'320 px',styles:{width:'320px',height:'844px'}},mobile375:{name:'375 px',styles:{width:'375px',height:'844px'}},mobile390:{name:'390 px',styles:{width:'390px',height:'844px'}},mobile430:{name:'430 px',styles:{width:'430px',height:'844px'}}}}},decorators:[Story=><div className="eh-story"><Story/></div>]};

@@ -1,0 +1,1 @@
+import React from 'react';import {createRoot} from 'react-dom/client';import {flushSync} from 'react-dom';import {BottomNav} from './BottomNav.jsx';const root=createRoot(document.getElementById('bottom-nav-root'));flushSync(()=>root.render(<BottomNav/>));

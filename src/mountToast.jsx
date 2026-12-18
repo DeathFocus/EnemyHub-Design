@@ -1,0 +1,1 @@
+import React from 'react';import {createRoot} from 'react-dom/client';import {ToastHost} from './Toast.jsx';const root=document.createElement('div');root.style.display='contents';document.querySelector('.app-shell').append(root);createRoot(root).render(<ToastHost/>);

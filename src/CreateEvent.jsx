@@ -3,6 +3,7 @@ import {createRoot} from 'react-dom/client';
 import {motion,useReducedMotion,AnimatePresence} from 'motion/react';
 import {useButton} from 'react-aria';
 import {showToast} from './Toast.jsx';
+import {MetalButton} from './MetalButton.jsx';
 import {activities} from '../data/activities.js';
 const types=['Рейд','Подземелье','PvP','Прочее'],expansions=['classic','tbc','wotlk'],pad=n=>String(n).padStart(2,'0');
 const today=(offset=0)=>new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Moscow',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date(Date.now()+offset*86400000));
@@ -54,5 +55,5 @@ return <section ref={panel} className="ce-panel" hidden={!visible} role="region"
 <Reveal show={type>=2}><label id="ce-optional"><input type="checkbox" id="ce-enable" checked={enable} onChange={e=>setEnable(e.target.checked)}/> Настроить состав по ролям</label></Reveal>
 <Reveal show={type<2||enable}><div id="ce-roles"><label>Желаемый состав</label><div id="ce-roster">{roles.map((v,i)=><div className="ce-role" key={i}><span style={{color:['#93a9b5','#9eb8a1','#c2a18e'][i]}}>{['◈ Танки','✚ Хилы','⚔ ДД'][i]}</span><Button aria-label={'Уменьшить '+['танки','хилы','ДД'][i]} onPress={()=>adjust(i,-1)}>−</Button><output>{v}</output><Button aria-label={'Увеличить '+['танки','хилы','ДД'][i]} onPress={()=>adjust(i,1)}>+</Button></div>)}</div><small id="ce-remaining">Распределено {roles.reduce((a,b)=>a+b,0)} / {size}</small></div></Reveal>
 <label>Описание · необязательно<textarea id="ce-desc" rows={3} maxLength={2000} value={desc} onChange={e=>setDesc(e.target.value)}/></label>
-</main><footer><div id="ce-status" role="status">{status}</div><button className="primary-button" data-metal="blue" type="submit">Опубликовать сбор</button></footer></form></section>}
+</main><footer><div id="ce-status" role="status">{status}</div><MetalButton className="primary-button" variant="blue" type="submit">Опубликовать сбор</MetalButton></footer></form></section>}
 const root=document.createElement('div');root.style.display='contents';document.querySelector('.app-shell').append(root);createRoot(root).render(<CreateEvent/>);

@@ -1,5 +1,4 @@
 import React,{useEffect,useRef,useState} from 'react';
-import {createRoot} from 'react-dom/client';
 import {AnimatePresence,motion,useMotionValue,useReducedMotion,animate} from 'motion/react';
 let sequence=0;
 export function showToast(message){window.dispatchEvent(new CustomEvent('enemyhub:toast',{detail:{position:'bottom',kind:'info',duration:4000,countdown:false,...message,id:++sequence}}))}
@@ -10,5 +9,5 @@ function Toast({message:m,dismiss}){const y=useMotionValue(0),progress=useMotion
  <svg className="toast-icon" viewBox="0 0 24 24" aria-hidden="true">{m.kind!=='warning'&&<circle cx="12" cy="12" r="9"/>}<path d={paths[m.kind]||paths.info}/></svg>
  <div className="toast-copy"><strong>{m.title}</strong>{m.description&&<small>{m.description}</small>}</div><div className="toast-controls">{m.action&&<button type="button" className="toast-action" onPointerDown={e=>e.stopPropagation()} onClick={()=>{dismiss();m.action.run()}}>{m.action.label}</button>}<button type="button" className="toast-close" aria-label="Закрыть сообщение" onPointerDown={e=>e.stopPropagation()} onClick={dismiss}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>{m.countdown&&m.duration>0&&<motion.div className="toast-progress" aria-hidden="true" style={{scaleX:progress}}/>}</motion.section>
 }
-function ToastHost(){const [queue,setQueue]=useState([]);useEffect(()=>{const handler=e=>setQueue(q=>[...q,e.detail]);window.addEventListener('enemyhub:toast',handler);return()=>window.removeEventListener('enemyhub:toast',handler)},[]);const m=queue[0];return <><div className="toast-announcer" role="status" aria-live="polite" aria-atomic="true">{m?[m.title,m.description].filter(Boolean).join('. '):''}</div><AnimatePresence mode="wait">{m&&<Toast key={m.id} message={m} dismiss={()=>setQueue(q=>q.filter(x=>x.id!==m.id))}/>}</AnimatePresence></>}
-const root=document.createElement('div');root.style.display='contents';document.querySelector('.app-shell').append(root);createRoot(root).render(<ToastHost/>);
+export function ToastHost(){const [queue,setQueue]=useState([]);useEffect(()=>{const handler=e=>setQueue(q=>[...q,e.detail]);window.addEventListener('enemyhub:toast',handler);return()=>window.removeEventListener('enemyhub:toast',handler)},[]);const m=queue[0];return <><div className="toast-announcer" role="status" aria-live="polite" aria-atomic="true">{m?[m.title,m.description].filter(Boolean).join('. '):''}</div><AnimatePresence mode="wait">{m&&<Toast key={m.id} message={m} dismiss={()=>setQueue(q=>q.filter(x=>x.id!==m.id))}/>}</AnimatePresence></>}
+
