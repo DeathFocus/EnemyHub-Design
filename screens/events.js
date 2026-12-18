@@ -1,4 +1,5 @@
 import {openSheet} from "../components/sheet.js?v=073";
+import {attachPullRefresh} from "../components/pull-refresh.js?v=090";
 
 function openCard(card,signup=false){
   openSheet(card.querySelector('h2').textContent);
@@ -14,3 +15,21 @@ document.querySelectorAll('.event-card').forEach(card=>{
 const list=document.getElementById('content'),fab=document.querySelector('.create-button');
 function avoidOverlap(){const r=fab.getBoundingClientRect();const overlap=[...list.querySelectorAll('.text-action')].some(b=>{const q=b.getBoundingClientRect();return q.left<r.right&&q.right>r.left&&q.top<r.bottom&&q.bottom>r.top});fab.style.visibility=overlap?'hidden':'visible';}
 list.addEventListener('scroll',avoidOverlap,{passive:true});window.addEventListener('resize',avoidOverlap);requestAnimationFrame(avoidOverlap);
+
+// Demo data only: simulate fetching a revised roster, without reloading the document.
+let demoRevision=0;
+attachPullRefresh(list,{
+  refresh:async({signal})=>{
+    if(signal.aborted)throw new DOMException('Aborted','AbortError');
+    await new Promise((resolve,reject)=>{
+      const abort=()=>{clearTimeout(timer);reject(new DOMException('Aborted','AbortError'));};
+      const timer=setTimeout(()=>{signal.removeEventListener('abort',abort);resolve();},560);
+      signal.addEventListener('abort',abort,{once:true});
+    });
+    if(signal.aborted)throw new DOMException('Aborted','AbortError');
+    const count=list.querySelector('.featured .role-symbol.dps')?.nextElementSibling;
+    if(count)count.textContent=(13+(++demoRevision%3))+'/18';
+  },
+  successMessage:'Демонстрационные сборы обновлены',
+  onOffset:avoidOverlap
+});
