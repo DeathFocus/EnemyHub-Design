@@ -16,13 +16,26 @@
   top:0;
   z-index:2;
   background:var(--bg-deep);
-  box-shadow:0 9px 12px -7px var(--bg-deep);
+  margin-inline:calc(-1 * var(--content-inset));
   display:flex;
   align-items:center;
   gap:10px;
-  margin:0 0 9px;
-  padding:14px 2px 9px;
+  margin-block:0 9px;
+  padding:14px calc(var(--content-inset) + 2px) 9px;
   color:#899195;
+}
+
+.date-heading::before{
+  content:"";
+  position:absolute;
+  top:100%;
+  left:0;
+  right:0;
+  height:var(--content-edge-depth);
+  background:linear-gradient(to bottom,rgba(0,0,0,.8),transparent);
+  -webkit-mask-image:var(--content-edge-mask);
+  mask-image:var(--content-edge-mask);
+  pointer-events:none;
 }
 
 .date-heading span{
@@ -299,7 +312,8 @@
 .content{
   background:var(--bg-deep);
   overflow:auto;
-  padding:0 17px;
+  --content-inset:17px;
+  padding:0 var(--content-inset);
   scrollbar-width:none;
   overscroll-behavior:contain;
   min-height:0;
@@ -380,8 +394,7 @@
 
 @media(max-width:370px){
 .content{
-  padding-left:12px;
-  padding-right:12px;
+  --content-inset:12px;
 }
 .event-card{
   --card-inset:11px;
