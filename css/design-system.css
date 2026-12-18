@@ -22,6 +22,11 @@
   --space-3:12px;
   --space-4:16px;
   --bottom-nav-height:66px;
+  --page-inset:17px;
+  --type-caption:11px;
+  --type-meta:12px;
+  --type-control:14px;
+  --type-title:18px;
   --content-edge-depth:18px;
   --content-edge-mask:linear-gradient(90deg,rgba(0,0,0,.25) 0%,rgba(0,0,0,.65) 24%,#000 50%,rgba(0,0,0,.65) 76%,rgba(0,0,0,.25) 100%);
   --content-edge-light:linear-gradient(90deg,transparent 0%,rgba(166,181,190,.22) 22%,rgba(205,218,226,.65) 50%,rgba(166,181,190,.22) 78%,transparent 100%);
@@ -81,4 +86,8 @@ body{
   border:1px solid #aab4b01c;
   border-radius:24px;
 }
+}
+
+@media(max-width:370px){
+  :root{--page-inset:12px;}
 }

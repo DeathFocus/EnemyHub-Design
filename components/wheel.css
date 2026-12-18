@@ -90,7 +90,7 @@
   min-width:0;
   padding:0;
   white-space:nowrap;
-  font:600 13px Manrope,Arial,sans-serif;
+  font:600 15px Manrope,Arial,sans-serif;
   text-shadow:0 1px 2px #000;
   transition:none;
   transform:none;
@@ -109,7 +109,7 @@
   min-width:0;
   padding:0;
   white-space:nowrap;
-  font:600 13px Manrope,Arial,sans-serif;
+  font:600 15px Manrope,Arial,sans-serif;
   text-shadow:0 1px 2px #000;
   transition:none;
   transform:none;
@@ -131,6 +131,7 @@
 
 .wheel-track .magnetic-item{
   font-weight:600;
+  color:#bdc5ca;
   transition:none;
   will-change:transform,opacity;
 }
@@ -147,9 +148,14 @@
   background:none;
   border:0;
   color:#dce1e4;
-  font:600 13px Manrope,Arial,sans-serif;
+  font:600 15px Manrope,Arial,sans-serif;
 }
 
 .wheel-static .wheel-label[aria-pressed=true]{
   color:white;
+}
+
+.wheel-track .magnetic-item[aria-pressed=true]{
+  color:var(--silver-bright);
+  font-weight:700;
 }
