@@ -1,6 +1,14 @@
 import {openSheet} from "../components/sheet.js?v=073";
 
-document.querySelectorAll('[data-open]').forEach(btn=>btn.addEventListener('click',()=>openSheet(btn.closest('.event-card').querySelector('h2').textContent)));document.getElementById('sheetAction').addEventListener('click',()=>{document.querySelector('.sheet-placeholder').textContent='Прототип: здесь будет интерактивный состав рейда с фильтрами ролей и карточками игроков.'});document.querySelector('.create-button').addEventListener('click',()=>openSheet('Создание сбора'));
+function openCard(card,signup=false){
+  openSheet(card.querySelector('h2').textContent);
+  document.querySelector('.sheet-placeholder').textContent=signup?'Прототип: панель записи или изменения участия.':'Здесь будет подробный экран сбора: состав, роли, готовность и история.';
+  document.getElementById('sheetAction').textContent=signup?'Продолжить':'Открыть состав';
+}
+document.querySelectorAll('.event-card').forEach(card=>{
+  card.addEventListener('click',e=>{openCard(card,Boolean(e.target.closest('[data-open="signup"]')));});
+  card.addEventListener('keydown',e=>{if(e.target===card&&(e.key==='Enter'||e.key===' ')){e.preventDefault();openCard(card);}});
+});document.getElementById('sheetAction').addEventListener('click',()=>{document.querySelector('.sheet-placeholder').textContent='Прототип: здесь будет интерактивный состав рейда с фильтрами ролей и карточками игроков.'});document.querySelector('.create-button').addEventListener('click',()=>openSheet('Создание сбора'));
 
 // Keep floating action clear of the currently visible card actions.
 const list=document.getElementById('content'),fab=document.querySelector('.create-button');
