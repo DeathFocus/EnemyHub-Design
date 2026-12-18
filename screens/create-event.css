@@ -9,10 +9,10 @@
 .ce-open>.create-button{opacity:0;pointer-events:none}
 .ce-panel footer{flex:none;min-height:var(--ce-footer-height,66px);display:flex;flex-direction:column;justify-content:center;position:relative}
 .ce-panel footer::before{content:"";position:absolute;top:0;left:0;right:0;height:1px;background:var(--content-edge-light);pointer-events:none}
-.ce-context-title{position:absolute;inset:0;display:grid;place-items:center;z-index:3;opacity:0;transform:translateY(7px);pointer-events:none;font:700 15px Manrope,Arial,sans-serif;color:var(--silver-bright);text-shadow:0 1px 2px #000;transition:opacity 220ms,transform 260ms cubic-bezier(.2,.8,.2,1)}
-.magnetic-nav .wheel-mount{transition:opacity 220ms}
+.ce-context-title{position:absolute;inset:0;display:grid;place-items:center;z-index:3;opacity:0;transform:translateX(100%);pointer-events:none;font:700 15px Manrope,Arial,sans-serif;color:var(--silver-bright);text-shadow:0 1px 2px #000;transition:transform 320ms cubic-bezier(.2,.8,.2,1),opacity 260ms ease}
+.magnetic-nav .wheel-mount{transition:transform 320ms cubic-bezier(.2,.8,.2,1),opacity 260ms ease}
 .ce-open .magnetic-nav{cursor:default}
-.ce-open .magnetic-nav .wheel-mount,.ce-open .magnetic-nav>.magnetic-item{opacity:0!important;pointer-events:none}
-.ce-open .ce-context-title{opacity:1;transform:translateY(0)}
+.ce-open .magnetic-nav .wheel-mount,.ce-open .magnetic-nav>.magnetic-item{opacity:0!important;pointer-events:none;transform:translateX(-25%)}
+.ce-open .ce-context-title{opacity:1;transform:translateX(0)}
 .ce-open .contextbar .back-button{color:var(--silver-bright)}
 @media(prefers-reduced-motion:reduce){.ce-panel,.app-shell>.pull-refresh,.app-shell>.bottom-nav,.ce-context-title,.magnetic-nav .wheel-mount{transition:none!important}}
