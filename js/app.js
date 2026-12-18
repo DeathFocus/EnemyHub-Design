@@ -6,4 +6,4 @@ import "../screens/events.js?v=103";
 function fitViewport(){const v=window.visualViewport;const h=Math.min(window.innerHeight,v?v.height:window.innerHeight);if(h>0)document.documentElement.style.setProperty('--available-height',h+'px');}
 fitViewport();window.addEventListener('resize',fitViewport);window.visualViewport?.addEventListener('resize',fitViewport);window.addEventListener('pageshow',fitViewport);
 
-import('../screens/create-event.js?v=106').catch(error=>{console.error('Create event initialization failed',error);});
+import('../src/CreateEvent.jsx').catch(error=>{console.error('Create event initialization failed',error);});
