@@ -1,11 +1,10 @@
-.bottom-nav{z-index:3;flex:0 0 auto;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));position:relative;isolation:isolate;overflow:hidden;height:calc(var(--bottom-nav-height) + env(safe-area-inset-bottom,0px));padding-bottom:env(safe-area-inset-bottom,0px);background:linear-gradient(180deg,var(--surface),var(--surface-soft));border-top:1px solid var(--line)}
+.bottom-nav{z-index:3;flex:0 0 auto;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));position:relative;isolation:isolate;overflow:visible;height:calc(var(--bottom-nav-height) + env(safe-area-inset-bottom,0px));padding-bottom:env(safe-area-inset-bottom,0px);background:linear-gradient(180deg,var(--surface),var(--surface-soft));border-top:1px solid var(--line)}
 .bottom-item{appearance:none;position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:44px;width:100%;padding:0 0 10px;border:0;background:none;color:var(--muted);cursor:pointer;-webkit-tap-highlight-color:transparent}
 .bottom-item:focus-visible{outline:1px solid var(--silver);outline-offset:-4px;border-radius:6px}
-.bottom-icon{width:28px;height:28px;flex:none;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.bottom-icon{width:28px;height:28px;flex:none;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .icon-reflection{opacity:0}
 .is-active .icon-reflection{opacity:1}
 .bottom-item small{font:600 12px/15px Manrope,sans-serif}
 .bottom-item.is-active{color:var(--silver-bright)}
-.bottom-light,.bottom-wash{position:absolute;left:0;pointer-events:none;will-change:transform,opacity}
-.bottom-light{z-index:2;bottom:calc(7px + env(safe-area-inset-bottom,0px));width:1px;height:2px;transform-origin:left center;background:linear-gradient(90deg,transparent,#edf8ff 22%,#fff 50%,#edf8ff 78%,transparent);border-radius:1px}
-.bottom-wash{z-index:0;bottom:calc(2px + env(safe-area-inset-bottom,0px));width:1px;height:58px;transform-origin:left center;background:radial-gradient(ellipse at 50% 100%,#e0efff35,transparent 72%);opacity:0}
+.bottom-light-field{position:absolute;inset:0 0 auto;width:100%;height:var(--bottom-nav-height);overflow:visible;pointer-events:none;z-index:0}
+.bottom-light{filter:none;shape-rendering:geometricPrecision}
