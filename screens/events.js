@@ -9,7 +9,7 @@ function openCard(card,signup=false){
 document.querySelectorAll('.event-card').forEach(card=>{
   card.addEventListener('click',e=>{openCard(card,Boolean(e.target.closest('[data-open="signup"]')));});
   card.addEventListener('keydown',e=>{if(e.target===card&&(e.key==='Enter'||e.key===' ')){e.preventDefault();openCard(card);}});
-});document.getElementById('sheetAction').addEventListener('click',()=>{document.querySelector('.sheet-placeholder').textContent='Прототип: здесь будет интерактивный состав рейда с фильтрами ролей и карточками игроков.'});document.querySelector('.create-button').addEventListener('click',()=>{openSheet('Создание сбора');document.querySelector('.sheet-placeholder').textContent='Прототип: форма создания сбора.';const action=document.getElementById('sheetAction');action.textContent='Продолжить';action.dataset.metal='blue';});
+});document.getElementById('sheetAction').addEventListener('click',()=>{document.querySelector('.sheet-placeholder').textContent='Прототип: здесь будет интерактивный состав рейда с фильтрами ролей и карточками игроков.'});
 
 // Keep floating action clear of the currently visible card actions.
 const list=document.getElementById('content'),fab=document.querySelector('.create-button');
