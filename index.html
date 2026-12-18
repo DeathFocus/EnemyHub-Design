@@ -6,65 +6,33 @@
   
   
   
-  <link rel="stylesheet" href="./css/design-system.css?v=079">
+  <link rel="stylesheet" href="./css/design-system.css?v=081">
   <link rel="stylesheet" href="./components/header.css?v=078">
   <link rel="stylesheet" href="./components/wheel.css?v=078">
-  <link rel="stylesheet" href="./components/bottom-nav.css?v=080">
+  <link rel="stylesheet" href="./components/bottom-nav.css?v=081">
   <link rel="stylesheet" href="./components/drawer.css?v=073">
   <link rel="stylesheet" href="./components/sheet.css?v=073">
   <link rel="stylesheet" href="./screens/events.css?v=079">
-  <link rel="stylesheet" href="./screens/notifications.css?v=074">
+  <link rel="stylesheet" href="./screens/notifications.css?v=081">
   <link rel="stylesheet" href="./components/toast.css?v=074">
   <link rel="stylesheet" href="./css/animations.css?v=072">
-  <link rel="stylesheet" href="./css/emblem.css?v=076">
-  <link rel="stylesheet" href="./components/emblem-preview.css?v=076">
-  <link rel="stylesheet" href="./components/battle-wear.css?v=077">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;family=Orbitron:wght@500;700&amp;display=swap" rel="stylesheet">
   <link rel="icon" type="image/svg+xml" href="./assets/logo/enemyhub-mark.svg?v=brand1">
 </head>
 <body>
-  <svg class="emblem-filter-defs" xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true" focusable="false">
-    <defs>
-      <filter id="emblem-raised-light" x="-8%" y="-8%" width="116%" height="116%" color-interpolation-filters="sRGB">
-        <feGaussianBlur in="SourceAlpha" stdDeviation="2.8" result="heightMap"/>
-        <feDiffuseLighting in="heightMap" surfaceScale="7.5" diffuseConstant="1.14" lighting-color="#e6d9d4" result="diffuse">
-          <feDistantLight azimuth="225" elevation="46"/>
-        </feDiffuseLighting>
-        <feComposite in="SourceGraphic" in2="diffuse" operator="arithmetic" k1="1" result="litMaterial"/>
-        <feSpecularLighting in="heightMap" surfaceScale="7.5" specularConstant="0.86" specularExponent="30" lighting-color="#e5bcb1" result="specular">
-          <feDistantLight azimuth="225" elevation="46"/>
-        </feSpecularLighting>
-        <feComposite in="specular" in2="SourceAlpha" operator="in" result="reflection"/>
-        <feComposite in="litMaterial" in2="reflection" operator="arithmetic" k2="1" k3="0.74" result="metal"/>
-        <feComposite in="metal" in2="SourceAlpha" operator="in"/>
-      </filter>
-      <filter id="emblem-engraved-light" x="-8%" y="-8%" width="116%" height="116%" color-interpolation-filters="sRGB">
-        <feGaussianBlur in="SourceAlpha" stdDeviation="2.8" result="heightMap"/>
-        <feDiffuseLighting in="heightMap" surfaceScale="-6" diffuseConstant="1.1" lighting-color="#e6d9d4" result="diffuse">
-          <feDistantLight azimuth="225" elevation="46"/>
-        </feDiffuseLighting>
-        <feComposite in="SourceGraphic" in2="diffuse" operator="arithmetic" k1="1" result="litMaterial"/>
-        <feSpecularLighting in="heightMap" surfaceScale="-6" specularConstant="0.65" specularExponent="36" lighting-color="#baaaa4" result="specular">
-          <feDistantLight azimuth="225" elevation="46"/>
-        </feSpecularLighting>
-        <feComposite in="specular" in2="SourceAlpha" operator="in" result="reflection"/>
-        <feComposite in="litMaterial" in2="reflection" operator="arithmetic" k2="1" k3="0.54" result="metal"/>
-        <feComposite in="metal" in2="SourceAlpha" operator="in"/>
-      </filter>
-    </defs>
-  </svg>
-  <div class="app-shell" data-emblem-preview="off" data-battle-wear="off">
-    <div class="emblem emblem--horde app-emblem" aria-hidden="true"></div>
+  
+  <div class="app-shell">
+    
     <header class="topbar">
-      <span class="battle-trace battle-trace--header" aria-hidden="true"></span>
+      
       <button class="icon-button menu-trigger" aria-label="Открыть меню" id="menuButton" aria-controls="drawer" aria-expanded="false"><span class="hamburger" aria-hidden="true"><i></i><i></i><i></i></span></button>
       <a class="brand" href="#" aria-label="EnemyHub, главная"><img src="./assets/logo/enemyhub-mark.svg?v=brand1" alt=""><span class="brand-copy"><b>ENEMYHUB</b><small>NEVEREST <i>×3</i></small></span></a>
       <button class="avatar" aria-label="Личный кабинет">DF</button>
     </header>
     <div class="contextbar">
-      <span class="battle-trace battle-trace--wheel" aria-hidden="true"></span>
+      
       <button class="back-button" id="backButton" aria-label="Назад" disabled>‹</button>
       <nav class="magnetic-nav" aria-label="Фильтр сборов" id="magneticNav">
         <button class="magnetic-item" data-tab="Все">Все</button><button class="magnetic-item is-active" data-tab="Мои">Мои</button><button class="magnetic-item" data-tab="История">История</button>
@@ -100,21 +68,20 @@
     </main>
     <button class="create-button" aria-label="Создать сбор"><span>＋</span></button>
     <nav class="bottom-nav" aria-label="Основная навигация">
-      <span class="battle-trace battle-trace--bottom" aria-hidden="true"></span>
+      
       <button class="bottom-item" type="button" data-section="Новости" aria-label="Новости">
-        <svg class="bottom-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v16H5zM8 8h8M8 12h8M8 16h5"/></svg><small>Новости</small>
+        <svg class="bottom-icon" viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="nav-metal-1" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#899399"/><stop offset=".5" stop-color="#657078"/><stop offset="1" stop-color="#a8b3ba"/></linearGradient><linearGradient id="nav-reflect-1" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#a5afb5"/><stop offset=".5" stop-color="#89949b"/><stop offset="1" stop-color="#f6fbff"/></linearGradient></defs><path d="M4 22h16a2 2 0 0 0 2-2V4H6v16a2 2 0 0 1-4 0V8h4M10 8h8M10 12h8M10 16h3M16 16h2" stroke="url(#nav-metal-1)"/><path class="icon-reflection" d="M4 22h16a2 2 0 0 0 2-2V4H6v16a2 2 0 0 1-4 0V8h4M10 8h8M10 12h8M10 16h3M16 16h2" stroke="url(#nav-reflect-1)"/></svg><small>Новости</small>
       </button>
       <button class="bottom-item is-active" type="button" data-section="Сбор" aria-label="Сбор" aria-current="page">
-        <svg class="bottom-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3l5 2 9 10-3 3L5 9 4 3ZM20 3l-5 2-3 4M9 12l-3 3 3 3 3-3M13 20l7-7M4 20l3-3M11 20l-7-7M17 17l3 3"/></svg><small>Сбор</small>
+        <svg class="bottom-icon" viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="nav-metal-2" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#899399"/><stop offset=".5" stop-color="#657078"/><stop offset="1" stop-color="#a8b3ba"/></linearGradient><linearGradient id="nav-reflect-2" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#a5afb5"/><stop offset=".5" stop-color="#89949b"/><stop offset="1" stop-color="#f6fbff"/></linearGradient></defs><path d="m14.5 17.5 3 3m-4-7L3 3v6l10.5 10.5M13 19l6-6m-3 6 3-3M20 20l2 2M3 21l3-3m-3-3 6 6M10 10l11-7v6l-7 7" stroke="url(#nav-metal-2)"/><path class="icon-reflection" d="m14.5 17.5 3 3m-4-7L3 3v6l10.5 10.5M13 19l6-6m-3 6 3-3M20 20l2 2M3 21l3-3m-3-3 6 6M10 10l11-7v6l-7 7" stroke="url(#nav-reflect-2)"/></svg><small>Сбор</small>
       </button>
       <button class="bottom-item" type="button" data-section="Чаты" aria-label="Чаты">
-        <svg class="bottom-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v12h-9l-7 4V5ZM8 9h8M8 13h5"/></svg><small>Чаты</small>
+        <svg class="bottom-icon" viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="nav-metal-3" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#899399"/><stop offset=".5" stop-color="#657078"/><stop offset="1" stop-color="#a8b3ba"/></linearGradient><linearGradient id="nav-reflect-3" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#a5afb5"/><stop offset=".5" stop-color="#89949b"/><stop offset="1" stop-color="#f6fbff"/></linearGradient></defs><path d="M14 9a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v10l4-4h6a2 2 0 0 0 2-2ZM7 7V4a2 2 0 0 1 2-2h11a2 2 0 0 1 2 2v12l-4-4h-4" stroke="url(#nav-metal-3)"/><path class="icon-reflection" d="M14 9a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v10l4-4h6a2 2 0 0 0 2-2ZM7 7V4a2 2 0 0 1 2-2h11a2 2 0 0 1 2 2v12l-4-4h-4" stroke="url(#nav-reflect-3)"/></svg><small>Чаты</small>
       </button>
-      <span class="bottom-light" aria-hidden="true"></span>
+      <span class="bottom-wash" aria-hidden="true"></span><span class="bottom-light" aria-hidden="true"></span>
     </nav>
-    <div class="scrim" id="scrim"></div><aside class="side-drawer" id="drawer" data-side="left" role="dialog" aria-modal="true" aria-label="Боковое меню" aria-hidden="true" inert><div class="drawer-header"><div class="drawer-brand"><img src="./assets/logo/enemyhub-mark.svg?v=brand1" alt=""><span>ENEMYHUB<small>NEVEREST ×3</small></span></div><button class="drawer-close" id="drawerClose" aria-label="Закрыть меню"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div><nav class="drawer-links" aria-label="Разделы"><button class="drawer-link" type="button" data-drawer-section="Каталог участников"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/></svg><span>Каталог участников</span><svg class="drawer-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button><button class="drawer-link" type="button" data-drawer-section="Обратная связь"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5H4l2-4a8.5 8.5 0 1 1 15-4.5Z"/><path d="M8 11h8m-8 4h5"/></svg><span>Обратная связь</span><svg class="drawer-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button><button class="drawer-link" type="button" data-drawer-section="Администрирование"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Z"/><path d="m9 12 2 2 4-4"/></svg><span>Администрирование</span><svg class="drawer-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button></nav><div class="drawer-feedback" id="drawerFeedback" role="status"></div><label class="emblem-preview-control">Фон · тест<select id="emblemPreview"><option value="off">Без эмблемы</option><option value="relief">Красный рельеф</option><option value="engraved">Гравировка</option></select></label><label class="emblem-preview-control battle-wear-control">Следы битвы · тест<select id="battleWear"><option value="off">Без следов</option><option value="light">Лёгкие</option><option value="medium">Средние</option><option value="strong">Выразительные</option></select></label><div class="drawer-version"><span>Дизайн-прототип · v0.8.0</span><small>Сборка интерфейса: bottom-motion-080<br>Демоданные</small></div></aside><aside class="side-drawer notice-drawer" id="noticeDrawer" data-side="right" role="dialog" aria-modal="true" aria-label="Уведомления" aria-hidden="true" inert><div class="drawer-header notice-header"><button class="drawer-close" id="noticeClose" aria-label="Закрыть уведомления"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button><h2>Уведомления</h2></div><button class="notice-read-all" id="noticeReadAll">Прочитать все</button><div class="notice-group"><h3>Сегодня</h3><button type="button" class="notice-row unread" aria-pressed="false" data-notice><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18"/></svg><span><strong>Приглашение в рейд</strong><small>Цитадель Ледяной Короны</small><time>Только что</time></span><i class="notice-indicator" aria-hidden="true"></i></button><button type="button" class="notice-row unread" aria-pressed="false" data-notice><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="7" r="3"/><path d="M3 20v-3a6 6 0 0 1 12 0v3M16 4a3 3 0 0 1 0 6m2 4a5 5 0 0 1 3 5"/></svg><span><strong>Состав обновлён</strong><small>Ваш сбор</small><time>15 мин назад</time></span><i class="notice-indicator" aria-hidden="true"></i></button><h3>Вчера</h3><button type="button" class="notice-row" aria-pressed="true" data-notice><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11a8 8 0 0 1-8 8H4l2-4a8 8 0 1 1 15-4Z"/><path d="M9 10h7m-7 4h4"/></svg><span><strong>Новое сообщение</strong><small>Гильдейский чат</small><time>Вчера</time></span><i class="notice-indicator" aria-hidden="true"></i></button></div><div class="notice-demo"><h3>Проверка Toast</h3><button type="button" data-toast-demo="banner">Входящее · с таймером</button><button type="button" data-toast-demo="success">Подтверждение · без полоски</button><button type="button" data-toast-demo="undo">Отмена · с таймером</button></div><div class="drawer-version">Демонстрационные уведомления</div></aside>
+    <div class="scrim" id="scrim"></div><aside class="side-drawer" id="drawer" data-side="left" role="dialog" aria-modal="true" aria-label="Боковое меню" aria-hidden="true" inert><div class="drawer-header"><div class="drawer-brand"><img src="./assets/logo/enemyhub-mark.svg?v=brand1" alt=""><span>ENEMYHUB<small>NEVEREST ×3</small></span></div><button class="drawer-close" id="drawerClose" aria-label="Закрыть меню"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div><nav class="drawer-links" aria-label="Разделы"><button class="drawer-link" type="button" data-drawer-section="Каталог участников"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/></svg><span>Каталог участников</span><svg class="drawer-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button><button class="drawer-link" type="button" data-drawer-section="Обратная связь"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5H4l2-4a8.5 8.5 0 1 1 15-4.5Z"/><path d="M8 11h8m-8 4h5"/></svg><span>Обратная связь</span><svg class="drawer-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button><button class="drawer-link" type="button" data-drawer-section="Администрирование"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Z"/><path d="m9 12 2 2 4-4"/></svg><span>Администрирование</span><svg class="drawer-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button></nav><div class="drawer-feedback" id="drawerFeedback" role="status"></div><div class="drawer-version"><span>Дизайн-прототип · v0.8.1</span><small>Сборка интерфейса: bottom-light-081<br>Демоданные</small></div></aside><aside class="side-drawer notice-drawer" id="noticeDrawer" data-side="right" role="dialog" aria-modal="true" aria-label="Уведомления" aria-hidden="true" inert><div class="drawer-header notice-header"><button class="drawer-close" id="noticeClose" aria-label="Закрыть уведомления"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button><h2>Уведомления</h2></div><button class="notice-read-all" id="noticeReadAll">Прочитать все</button><div class="notice-group"><h3>Сегодня</h3><button type="button" class="notice-row unread" aria-pressed="false" data-notice><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18"/></svg><span><strong>Приглашение в рейд</strong><small>Цитадель Ледяной Короны</small><time>Только что</time></span><i class="notice-indicator" aria-hidden="true"></i></button><button type="button" class="notice-row unread" aria-pressed="false" data-notice><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="7" r="3"/><path d="M3 20v-3a6 6 0 0 1 12 0v3M16 4a3 3 0 0 1 0 6m2 4a5 5 0 0 1 3 5"/></svg><span><strong>Состав обновлён</strong><small>Ваш сбор</small><time>15 мин назад</time></span><i class="notice-indicator" aria-hidden="true"></i></button><h3>Вчера</h3><button type="button" class="notice-row" aria-pressed="true" data-notice><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11a8 8 0 0 1-8 8H4l2-4a8 8 0 1 1 15-4Z"/><path d="M9 10h7m-7 4h4"/></svg><span><strong>Новое сообщение</strong><small>Гильдейский чат</small><time>Вчера</time></span><i class="notice-indicator" aria-hidden="true"></i></button></div><div class="drawer-version">Демонстрационные уведомления</div></aside>
     <section class="detail-sheet" id="detailSheet" aria-hidden="true"><div class="sheet-handle"></div><button class="sheet-close" id="closeSheet">×</button><div class="sheet-kicker">РЕЙД · ЭПОХАЛЬНЫЙ</div><h2 id="sheetTitle">Цитадель Ледяной Короны</h2><p>17 декабря · 20:00—23:30 МСК · Организатор DeathFocus</p><div class="sheet-placeholder">Здесь будет подробный экран сбора: состав, роли, готовность и история.</div><button class="primary-button" id="sheetAction">Открыть состав</button></section>
   </div>
-  <script type="module" src="./js/app.js?v=080"></script>
-  <script type="module" src="./components/battle-wear.js?v=077"></script>
+  <script type="module" src="./js/app.js?v=081"></script>
 </body></html>
