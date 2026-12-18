@@ -1,1 +1,0 @@
-document.querySelectorAll('[data-drawer-section]').forEach(b=>b.addEventListener('click',()=>{document.getElementById('drawerFeedback').textContent=b.dataset.drawerSection+' — экран пока не разработан.'}));
