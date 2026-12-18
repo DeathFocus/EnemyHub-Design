@@ -4,12 +4,12 @@ import {attachPullRefresh} from "../components/pull-refresh.js?v=090";
 function openCard(card,signup=false){
   openSheet(card.querySelector('h2').textContent);
   document.querySelector('.sheet-placeholder').textContent=signup?'Прототип: панель записи или изменения участия.':'Здесь будет подробный экран сбора: состав, роли, готовность и история.';
-  document.getElementById('sheetAction').textContent=signup?'Продолжить':'Открыть состав';
+  const action=document.getElementById('sheetAction');action.textContent=signup?'Продолжить':'Открыть состав';action.dataset.metal=signup&&!card.querySelector('.is-joined')?'green':'graphite';
 }
 document.querySelectorAll('.event-card').forEach(card=>{
   card.addEventListener('click',e=>{openCard(card,Boolean(e.target.closest('[data-open="signup"]')));});
   card.addEventListener('keydown',e=>{if(e.target===card&&(e.key==='Enter'||e.key===' ')){e.preventDefault();openCard(card);}});
-});document.getElementById('sheetAction').addEventListener('click',()=>{document.querySelector('.sheet-placeholder').textContent='Прототип: здесь будет интерактивный состав рейда с фильтрами ролей и карточками игроков.'});document.querySelector('.create-button').addEventListener('click',()=>openSheet('Создание сбора'));
+});document.getElementById('sheetAction').addEventListener('click',()=>{document.querySelector('.sheet-placeholder').textContent='Прототип: здесь будет интерактивный состав рейда с фильтрами ролей и карточками игроков.'});document.querySelector('.create-button').addEventListener('click',()=>{openSheet('Создание сбора');document.querySelector('.sheet-placeholder').textContent='Прототип: форма создания сбора.';const action=document.getElementById('sheetAction');action.textContent='Продолжить';action.dataset.metal='blue';});
 
 // Keep floating action clear of the currently visible card actions.
 const list=document.getElementById('content'),fab=document.querySelector('.create-button');

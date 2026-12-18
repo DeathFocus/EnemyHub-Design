@@ -1,0 +1,25 @@
+/* Shared satin-metal action material. */
+:root{--button-radius:8px;--button-height:44px}
+.metal-action,.participation-action,.create-button,.primary-button{
+ --metal-top:#454c50;--metal-bottom:#292e31;--metal-edge:#aab4ba44;--metal-ink:#edf0ef;
+ appearance:none;background:linear-gradient(180deg,var(--metal-top),var(--metal-bottom));color:var(--metal-ink);
+ border:1px solid var(--metal-edge);border-radius:var(--button-radius);min-height:var(--button-height);
+ box-shadow:inset 0 1px 0 #ffffff20,0 3px 4px #0005;
+ cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;
+ transition:transform 180ms ease-out,filter 180ms ease-out,box-shadow 180ms ease-out;
+}
+.metal-action,.primary-button{font:600 var(--type-control)/18px Manrope,sans-serif;padding:10px 12px}
+.participation-action:not(.is-joined),[data-metal="green"]{--metal-top:#526b5b;--metal-bottom:#34473c;--metal-edge:#8cae9266;--metal-ink:#e1ede3}
+.create-button,[data-metal="blue"]{--metal-top:#485e70;--metal-bottom:#303e4d;--metal-edge:#91afca66;--metal-ink:#e0eaf4}
+[data-metal="bronze"]{--metal-top:#786747;--metal-bottom:#4c402c;--metal-edge:#c8ae7966;--metal-ink:#f1e4c8}
+[data-metal="red"]{--metal-top:#744b49;--metal-bottom:#482e2e;--metal-edge:#c18e8866;--metal-ink:#f0d9d6}
+.participation-action{border:0;border-radius:0;box-shadow:inset 0 1px 0 #ffffff15}
+.participation-action.is-joined{color:var(--green)}
+.participation-action:active{background:linear-gradient(180deg,var(--metal-top),var(--metal-bottom))}
+.participation-plus{color:inherit}
+.create-button{border-radius:50%;box-shadow:inset 0 1px 0 #ffffff20,0 5px 18px #0008}
+.primary-button{height:auto}
+.metal-action:active,.participation-action:active,.create-button:active,.primary-button:active{transform:translateY(1px);filter:brightness(.93);box-shadow:inset 0 2px 5px #0004,0 1px 1px #0004;transition-duration:70ms}
+.metal-action:focus-visible,.create-button:focus-visible,.primary-button:focus-visible{outline:2px solid var(--silver);outline-offset:2px}
+.metal-action:disabled,.participation-action:disabled,.create-button:disabled,.primary-button:disabled{opacity:.5;cursor:default;transform:none;filter:none}
+@media(prefers-reduced-motion:reduce){.metal-action,.participation-action,.create-button,.primary-button{transition:none;transform:none}}
