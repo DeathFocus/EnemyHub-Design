@@ -1,5 +1,5 @@
 import '../src/Panels.jsx';
-import "../components/bottom-nav.js?v=082";
+import '../src/BottomNav.jsx';
 import "../components/wheel.js?v=106";
 import '../src/Events.jsx';
 
