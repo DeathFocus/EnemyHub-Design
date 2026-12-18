@@ -3,11 +3,25 @@
   display:none;
 }
 
+.event-day{
+  display:flow-root;
+}
+
+.event-day:last-child{
+  padding-bottom:76px;
+}
+
 .date-heading{
+  position:sticky;
+  top:0;
+  z-index:2;
+  background:var(--bg-deep);
+  box-shadow:0 9px 12px -7px var(--bg-deep);
   display:flex;
   align-items:center;
   gap:10px;
-  margin:2px 2px 11px;
+  margin:0 0 9px;
+  padding:14px 2px 9px;
   color:#899195;
 }
 
@@ -27,10 +41,6 @@
   height:1px;
   flex:1;
   background:linear-gradient(90deg,#69727655,transparent);
-}
-
-.next-day{
-  margin-top:24px;
 }
 
 .event-card{
@@ -289,15 +299,14 @@
 .content{
   background:var(--bg-deep);
   overflow:auto;
-  padding:17px 17px calc(100px + env(safe-area-inset-bottom));
+  padding:0 17px;
   scrollbar-width:none;
   overscroll-behavior:contain;
   min-height:0;
   flex:1 1 0;
   overflow-y:auto;
   overflow-x:hidden;
-  padding-top:12px;
-  padding-bottom:76px;
+  isolation:isolate;
   overflow-anchor:none;
   -webkit-overflow-scrolling:touch;
 }
