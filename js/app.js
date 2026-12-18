@@ -1,6 +1,6 @@
 import '../src/Panels.jsx';
 import '../src/BottomNav.jsx';
-import "../components/wheel.js?v=106";
+import '../components/wheel.js';
 import '../src/Events.jsx';
 
 function fitViewport(){const v=window.visualViewport;const h=Math.min(window.innerHeight,v?v.height:window.innerHeight);if(h>0)document.documentElement.style.setProperty('--available-height',h+'px');}
