@@ -1,3 +1,4 @@
+import {animate} from 'motion';
 import {activities} from '../data/activities.js?v=097';
 const fab=document.querySelector('.create-button'),p=document.createElement('section');p.className='ce-panel';p.hidden=true;p.setAttribute('role','region');p.setAttribute('aria-label','Создание сбора');fab.parentElement.append(p);
 p.innerHTML='<form><main><div id="ce-type"></div><label>Название сбора<input id="ce-name" placeholder="Найти или ввести своё название" required maxlength="120"></label><small>Выбери активность из каталога или введи собственное название.</small><div id="ce-exp"></div><div id="ce-list"></div><label>Размер группы</label><div id="ce-sizes"></div><input id="ce-size" type="number" min="1" max="1000" value="25" aria-label="Размер группы" hidden><div id="ce-diff"><label>Сложность</label><div id="ce-modes"></div></div><div id="ce-key" hidden><label>Уровень ключа</label><div class="ce-row"><button type="button" id="ce-minus">−</button><output id="ce-level">Не указан</output><button type="button" id="ce-plus">+</button></div></div><label>Дата проведения</label><div id="ce-days"></div><input id="ce-date" type="date" required hidden><div class="ce-row"><label>Начало РТ · МСК<button type="button" id="ce-start">20:00</button></label><label>Окончание РТ · МСК<button type="button" id="ce-end">23:00</button></label></div><small id="ce-duration"></small><div id="ce-picker" hidden><div id="ce-quick"></div><div class="ce-wheels"><div id="ce-hours" tabindex="0" aria-label="Часы"></div><b>:</b><div id="ce-minutes" tabindex="0" aria-label="Минуты"></div></div><button type="button" id="ce-done">Готово</button></div><label id="ce-optional" hidden><input type="checkbox" id="ce-enable"> Настроить состав по ролям</label><div id="ce-roles"><label>Желаемый состав</label><div id="ce-roster"></div><small id="ce-remaining"></small></div><label>Описание · необязательно<textarea id="ce-desc" rows="3" maxlength="2000"></textarea></label></main><footer><div id="ce-status" role="status"></div><button class="primary-button" data-metal="blue" type="submit">Опубликовать сбор</button></footer></form>';
@@ -10,14 +11,15 @@ function disclose(el,show){
  if(running?.show===show||(!running&&el.hidden===!show))return;
  const before=el.hidden?0:el.getBoundingClientRect().height;
  const opacity=el.hidden?0:Number(getComputedStyle(el).opacity);
- running?.animation.cancel();
+ running?.animation.stop();el.style.removeProperty('height');el.style.removeProperty('opacity');el.style.removeProperty('overflow');
  el.hidden=false;el.inert=!show;
  el.setAttribute('aria-hidden',String(!show));
  const natural=el.getBoundingClientRect().height;
- if(matchMedia('(prefers-reduced-motion: reduce)').matches||!el.animate){el.hidden=!show;disclosureAnimations.delete(el);return}
- const animation=el.animate([{height:before+'px',opacity,overflow:'hidden'},{height:(show?natural:0)+'px',opacity:show?1:0,overflow:'hidden'}],{duration:280,easing:'cubic-bezier(.2,.8,.2,1)',fill:'both'});
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches){el.hidden=!show;disclosureAnimations.delete(el);return}
+ el.style.overflow='hidden';
+ const animation=animate(el,{height:[before+'px',(show?natural:0)+'px'],opacity:[opacity,show?1:0]},{duration:.28,ease:[.2,.8,.2,1]});
  disclosureAnimations.set(el,{animation,show});
- animation.onfinish=()=>{if(disclosureAnimations.get(el)?.animation!==animation)return;el.hidden=!show;animation.cancel();disclosureAnimations.delete(el)};
+ animation.then(()=>{if(disclosureAnimations.get(el)?.animation!==animation)return;el.hidden=!show;el.style.removeProperty('height');el.style.removeProperty('opacity');el.style.removeProperty('overflow');disclosureAnimations.delete(el)});
 }
 
 function button(t,fn){const b=document.createElement('button');b.type='button';b.textContent=t;b.onclick=fn;return b}
