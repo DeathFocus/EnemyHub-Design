@@ -7,6 +7,10 @@
   display:flow-root;
 }
 
+.event-day > .event-card:last-child{
+  margin-bottom:0;
+}
+
 .event-day:last-child{
   padding-bottom:76px;
 }
@@ -19,8 +23,8 @@
   display:flex;
   align-items:center;
   gap:10px;
-  margin:0 0 5px;
-  padding:6px 2px 4px;
+  margin:0;
+  padding:8px 2px;
   line-height:16px;
   color:var(--silver);
   text-shadow:0 1px 3px #000,0 0 6px #000a;
@@ -48,7 +52,7 @@
 .event-card{
   position:relative;
   overflow:hidden;
-  margin-bottom:13px;
+  margin-bottom:8px;
   padding:13px 14px 0;
   border-radius:var(--radius);
   background:linear-gradient(145deg,var(--surface-raised),var(--surface) 60%,#222628);
