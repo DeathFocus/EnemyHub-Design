@@ -1,0 +1,1 @@
+export default {stories:['../stories/**/*.stories.jsx'],addons:['@storybook/addon-essentials'],framework:{name:'@storybook/react-vite',options:{}},docs:{autodocs:true},typescript:{reactDocgen:false}};

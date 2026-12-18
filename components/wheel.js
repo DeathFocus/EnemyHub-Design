@@ -1,12 +1,15 @@
+import React,{useState,useRef} from 'react';
+import {createRoot} from 'react-dom/client';
+import {useKeenSlider} from 'keen-slider/react';
+import {useButton} from 'react-aria';
 const host=document.getElementById('magneticNav');
 let lastPosition=null, lightFrame=0;
 const beam=document.getElementById('header-horde-beam'),reflection=document.getElementById('header-horde-reflection');
 function reflect(position){const previous=lastPosition;lastPosition=position;if(previous===null||!Number.isFinite(position)||Math.abs(position-previous)<.0001||!beam||!reflection||matchMedia('(prefers-reduced-motion: reduce)').matches)return;cancelAnimationFrame(lightFrame);const direction=Math.sign(position-previous),start=performance.now();const initial=Number(reflection.getAttribute('opacity'))||0;const from=Number(beam.getAttribute('cx'))||175;function frame(now){const t=Math.min(1,(now-start)/650);beam.setAttribute('cx',String(from+(175+direction*105-from)*t));reflection.setAttribute('opacity',String(initial*(1-t)+(.55-initial)*Math.sin(Math.PI*t)));if(t<1)lightFrame=requestAnimationFrame(frame);else reflection.setAttribute('opacity','0');}lightFrame=requestAnimationFrame(frame);}
 const items=[...host.querySelectorAll('.magnetic-item')].map(b=>b.textContent.trim());
 async function mountWheel(){
- const [{default:React,useState,useRef},{createRoot},{useKeenSlider},{useButton}]=await Promise.all([import('react'),import('react-dom/client'),import('keen-slider/react'),import('react-aria')]);
  const h=React.createElement;
- function WheelButton({onPress,...props}){const ref=useRef(null);const {buttonProps}=useButton({onPress},ref);return h('button',{...buttonProps,...props,ref});}
+ function WheelButton({onPress,children,...props}){const ref=useRef(null);const {buttonProps}=useButton({onPress},ref);return h('button',{...buttonProps,...props,ref},children);}
  function Wheel({items,loop=true}){
   const n=items.length,initial=Math.min(1,n-1),[active,setActive]=useState(initial);
   const copies=loop&&n>=3?3:1, labels=Array.from({length:n*copies},(_,i)=>items[i%n]);
