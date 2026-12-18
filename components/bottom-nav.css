@@ -26,12 +26,18 @@
 .bottom-item small { font:600 10px/13px Manrope,sans-serif; color:inherit; }
 .bottom-item.is-active { color:var(--silver-bright); }
 .bottom-light {
-  position:absolute; z-index:2; pointer-events:none; left:50%;
+  position:absolute; z-index:2; pointer-events:none; left:0;
   bottom:calc(3px + env(safe-area-inset-bottom,0px));
-  width:28px; height:2px; transform:translateX(-50%);
+  width:33.333333%; height:2px;
+  transform:translate3d(var(--bottom-light-offset,100%),0,0);
+  will-change:transform;
+  transition:transform var(--nav-duration) var(--motion-easing);
+}
+.bottom-light::before {
+  content:""; position:absolute; left:50%; width:28px; height:2px;
+  transform:translateX(-50%);
   border-radius:1px;
   background:linear-gradient(90deg,transparent,var(--silver-bright),transparent);
   box-shadow:0 0 5px #dce5e233;
-  transition:left var(--nav-duration) var(--motion-easing);
 }
 @media(prefers-reduced-motion:reduce){.bottom-light,.bottom-item{transition:none}}

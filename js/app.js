@@ -1,4 +1,4 @@
-import "../components/bottom-nav.js?v=073";
+import "../components/bottom-nav.js?v=080";
 import "../components/wheel.js?v=073";
 import "../components/drawer.js?v=074";
 import "../screens/menu.js?v=073";

@@ -1,1 +1,18 @@
-const bottom=document.querySelector('.bottom-nav');bottom.addEventListener('click',e=>{const btn=e.target.closest('.bottom-item');if(!btn)return;const items=[...bottom.querySelectorAll('.bottom-item')];items.forEach(x=>{const active=x===btn;x.classList.toggle('is-active',active);if(active)x.setAttribute('aria-current','page');else x.removeAttribute('aria-current')});const idx=items.indexOf(btn);bottom.querySelector('.bottom-light').style.left=`${(idx+.5)*100/3}%`;});
+const bottom=document.querySelector('.bottom-nav');
+const items=[...bottom.querySelectorAll('.bottom-item')];
+const light=bottom.querySelector('.bottom-light');
+function moveLight(index){light.style.setProperty('--bottom-light-offset',`${index*100}%`);}
+moveLight(Math.max(0,items.findIndex(item=>item.classList.contains('is-active'))));
+bottom.addEventListener('click',e=>{
+  const btn=e.target.closest('.bottom-item');
+  if(!btn)return;
+  const idx=items.indexOf(btn);
+  if(idx<0)return;
+  items.forEach(item=>{
+    const active=item===btn;
+    item.classList.toggle('is-active',active);
+    if(active)item.setAttribute('aria-current','page');
+    else item.removeAttribute('aria-current');
+  });
+  moveLight(idx);
+});
