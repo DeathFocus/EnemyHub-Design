@@ -1,5 +1,5 @@
 import "../components/bottom-nav.js?v=082";
-import "../components/wheel.js?v=073";
+import "../components/wheel.js?v=093";
 import "../components/drawer.js?v=074";
 import "../screens/menu.js?v=073";
 import "../screens/notifications.js?v=081";
