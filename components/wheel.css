@@ -12,6 +12,7 @@
 }
 
 .magnetic-nav{
+  --wheel-frame-inset:6px;
   align-items:center;
   justify-content:center;
   position:relative;
@@ -37,7 +38,7 @@
 .magnetic-nav:before{
   content:"";
   position:absolute;
-  inset:2px 0;
+  inset:var(--wheel-frame-inset) 0;
   border-radius:0;
   box-shadow:none;
   z-index:0;
@@ -46,7 +47,7 @@
 
 .wheel-surface{
   position:absolute;
-  inset:5px 0;
+  inset:calc(var(--wheel-frame-inset) + 3px) 0;
   pointer-events:none;
   mask-image:linear-gradient(90deg,transparent,#000 15%,#000 85%,transparent);
   z-index:0;
@@ -56,7 +57,7 @@
 .magnetic-nav:after{
   content:"";
   position:absolute;
-  inset:2px 0;
+  inset:var(--wheel-frame-inset) 0;
   pointer-events:none;
   z-index:500;
   border-top:1px solid #41474b;
@@ -71,7 +72,7 @@
   border-left-color:#343a3d;
   border-right-color:#343a3d;
   background:linear-gradient(90deg,#111416,transparent 12%,transparent 88%,#111416);
-  box-shadow:inset 0 7px 8px -4px rgba(0,0,0,.8),inset 0 -7px 8px -4px rgba(0,0,0,.65);
+  box-shadow:inset 0 5px 6px -3px rgba(0,0,0,.8),inset 0 -5px 6px -3px rgba(0,0,0,.65);
 }
 
 .magnetic-item{
