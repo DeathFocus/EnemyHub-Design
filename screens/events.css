@@ -15,26 +15,14 @@
   position:sticky;
   top:0;
   z-index:2;
-  background:var(--bg-deep);
-  margin-inline:calc(-1 * var(--content-inset));
+  background:transparent;
   display:flex;
   align-items:center;
   gap:10px;
-  margin-block:0 9px;
-  padding:14px calc(var(--content-inset) + 2px) 9px;
-  color:#899195;
-}
-
-.date-heading::before{
-  content:"";
-  position:absolute;
-  top:100%;
-  left:0;
-  right:0;
-  height:var(--content-edge-depth);
-  background:linear-gradient(to bottom,rgba(0,0,0,.8),transparent);
-  -webkit-mask-image:var(--content-edge-mask);
-  mask-image:var(--content-edge-mask);
+  margin:0 0 9px;
+  padding:14px 2px 9px;
+  color:var(--silver);
+  text-shadow:0 1px 3px #000,0 0 6px #000a;
   pointer-events:none;
 }
 
@@ -46,14 +34,14 @@
 
 .date-heading time{
   font-size:11px;
-  color:#697276;
+  color:var(--muted);
 }
 
 .date-heading:after{
   content:"";
   height:1px;
   flex:1;
-  background:linear-gradient(90deg,#69727655,transparent);
+  background:linear-gradient(90deg,#aab4ba88,transparent);
 }
 
 .event-card{
